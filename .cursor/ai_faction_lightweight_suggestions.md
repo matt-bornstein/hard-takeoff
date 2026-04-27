@@ -13,8 +13,8 @@ This version assumes a minimal conversion: Anthropic and OpenAI are literally at
 
 ## Factions
 
-- [x] `allies` - Allies side header -> OpenAI; selectable as the only OpenAI faction.
-- [x] `soviet` - Soviet side header -> Anthropic; selectable as the only Anthropic faction.
+- [x] `allies` - Allies category, selectable faction name OpenAI.
+- [x] `soviet` - Soviets category, selectable faction name Anthropic.
 - [x] `england` - England -> OpenAI; hidden from selection, merged into OpenAI.
 - [x] `france` - France -> OpenAI; hidden from selection, merged into OpenAI.
 - [x] `germany` - Germany -> OpenAI; hidden from selection, merged into OpenAI.

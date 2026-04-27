@@ -1,6 +1,13 @@
 ## Factions
 faction-allies =
     .name = OpenAI
+    .description = OpenAI
+     Special Unit: Soham
+     Special Unit: Mobile Gap Generator
+     Special Ability: Can build fake structures
+     Special Unit: Phase Transport
+     Special Ability: Advanced Chronoshift
+     Special Unit: Chrono Tank
 
 faction-england =
     .name = OpenAI
@@ -22,6 +29,11 @@ faction-germany =
 
 faction-soviet =
     .name = Anthropic
+    .description = Anthropic
+     Special Unit: Tesla Tank
+     Special Unit: Effective Altruist
+     Special Ability: Parabombs
+     Special Unit: Demolition Truck
 
 faction-russia =
     .name = Anthropic

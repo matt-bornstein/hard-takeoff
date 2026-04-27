@@ -1,10 +1,12 @@
 ^BaseWorld:
 	Faction@allies:
-		Side: OpenAI
+		Side: Allies
 		Selectable: True
+		Description: faction-allies.description
 	Faction@soviet:
-		Side: Anthropic
+		Side: Soviets
 		Selectable: True
+		Description: faction-soviet.description
 	Faction@england:
 		Selectable: False
 	Faction@france:

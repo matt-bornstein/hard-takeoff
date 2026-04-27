@@ -181,6 +181,7 @@ FluentMessages:
 	ra|fluent/hotkeys.ftl
 	ra|fluent/rules.ftl
 	hardtakeoff|fluent/ra.ftl
+	hardtakeoff|fluent/chrome.ftl
 	hardtakeoff|fluent/rules.ftl
 
 AllowUnusedFluentMessagesInExternalPackages: false
