@@ -2,3 +2,6 @@
 	Image: bits/ui/glyphs.png
 	Image2x: bits/ui/glyphs-2x.png
 	Image3x: bits/ui/glyphs-3x.png
+
+^Sidebar:
+	Image: bits/ui/sidebar.png
