@@ -112,6 +112,7 @@ Cursors:
 
 Chrome:
 	ra|chrome.yaml
+	hardtakeoff|chrome.yaml
 
 Assemblies: OpenRA.Mods.Common.dll, OpenRA.Mods.Cnc.dll
 
