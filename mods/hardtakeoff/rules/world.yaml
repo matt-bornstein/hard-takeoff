@@ -1,0 +1,25 @@
+^BaseWorld:
+	Faction@allies:
+		Side: OpenAI
+		Selectable: True
+	Faction@soviet:
+		Side: Anthropic
+		Selectable: True
+	Faction@england:
+		Selectable: False
+	Faction@france:
+		Selectable: False
+	Faction@germany:
+		Selectable: False
+	Faction@russia:
+		Selectable: False
+	Faction@ukraine:
+		Selectable: False
+	Faction@random:
+		RandomFactionMembers: allies, soviet
+	Faction@randomallies:
+		Selectable: False
+		RandomFactionMembers: allies
+	Faction@randomsoviet:
+		Selectable: False
+		RandomFactionMembers: soviet

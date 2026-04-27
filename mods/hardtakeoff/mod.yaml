@@ -76,6 +76,7 @@ Rules:
 	ra|rules/player.yaml
 	ra|rules/palettes.yaml
 	ra|rules/world.yaml
+	hardtakeoff|rules/world.yaml
 	ra|rules/defaults.yaml
 	ra|rules/vehicles.yaml
 	ra|rules/husks.yaml
@@ -86,6 +87,7 @@ Rules:
 	ra|rules/aircraft.yaml
 	ra|rules/ships.yaml
 	ra|rules/fakes.yaml
+	hardtakeoff|rules/structures.yaml
 	hardtakeoff|rules/infantry.yaml
 
 Sequences:

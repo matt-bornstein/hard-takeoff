@@ -13,16 +13,16 @@ This version assumes a minimal conversion: Anthropic and OpenAI are literally at
 
 ## Factions
 
-- [ ] `allies` - Allies side header -> OpenAI.
-- [ ] `soviet` - Soviet side header -> Anthropic.
-- [ ] `england` - England -> OpenAI.
-- [ ] `france` - France -> OpenAI.
-- [ ] `germany` - Germany -> OpenAI.
-- [ ] `russia` - Russia -> Anthropic.
-- [ ] `ukraine` - Ukraine -> Anthropic.
+- [x] `allies` - Allies side header -> OpenAI; selectable as the only OpenAI faction.
+- [x] `soviet` - Soviet side header -> Anthropic; selectable as the only Anthropic faction.
+- [x] `england` - England -> OpenAI; hidden from selection, merged into OpenAI.
+- [x] `france` - France -> OpenAI; hidden from selection, merged into OpenAI.
+- [x] `germany` - Germany -> OpenAI; hidden from selection, merged into OpenAI.
+- [x] `russia` - Russia -> Anthropic; hidden from selection, merged into Anthropic.
+- [x] `ukraine` - Ukraine -> Anthropic; hidden from selection, merged into Anthropic.
 - [ ] `Random` - Any / random country -> Any Faction.
-- [ ] `RandomAllies` - random Allied country -> Random OpenAI Team.
-- [ ] `RandomSoviet` - random Soviet country -> Random Anthropic Team.
+- [x] `RandomAllies` - random Allied country -> hidden from selection.
+- [x] `RandomSoviet` - random Soviet country -> hidden from selection.
 
 ## Faction Descriptions
 
@@ -140,6 +140,8 @@ These items have been implemented in the `hardtakeoff` mod package.
 - [x] Generated replacement spoken notification assets in `mods/hardtakeoff/audio/`: `agi-avail.wav`, `agi-ready.wav`, `agi-training.wav`, `agi-detected.wav`, `ea-temple-charging.wav`, and `ea-temple-ready.wav`.
 - [x] Added mission group relabeling in `mods/hardtakeoff/missions.yaml`.
 - [x] Added `mods/hardtakeoff/rules/infantry.yaml` so `E1R1` and `E3R1` can have distinct visible names.
+- [x] Added `mods/hardtakeoff/rules/world.yaml` so only OpenAI and Anthropic are selectable.
+- [x] Added `mods/hardtakeoff/rules/structures.yaml` so former England/France/Germany specials merge into OpenAI and former Russia/Ukraine specials merge into Anthropic.
 - [x] Added support icon overrides in `mods/hardtakeoff/sequences/misc.yaml`.
 - [x] Added infantry production icon overrides in `mods/hardtakeoff/sequences/infantry.yaml`.
 - [x] Stored extracted original RA infantry icon sources in `mods/hardtakeoff/source-icons/original/`.
@@ -160,12 +162,14 @@ Current production icon files in `mods/hardtakeoff/bits/icons/`:
 - [x] `dogicon-0000.png` -> `yudkowsky.png` with label `YUDKOWSKY`.
 - [x] `e4icon-0000.png` -> `dev-rel.png` with label `DEVELOPER` / `RELATIONS`.
 - [x] `shokicon-0000.png` -> `effective-altruist.png` with label `EFFECTIVE` / `ALTRUIST`.
+- [x] `thficon-0000.png` -> `unknown-thief.png`; preserved as an original Thief icon until the replacement name is chosen.
 
 Validation performed:
 
 - [x] `make` completed successfully after creating the mod.
 - [x] `./utility.sh --check-yaml` passed after adding text/audio/icon overrides.
-- [x] `./launch-game.sh` loaded `hardtakeoff` successfully.
+- [x] `./utility.sh --check-yaml` passed after merging subfactions into two selectable factions.
+- [x] `./launch-game.sh` loaded `hardtakeoff` successfully after the two-faction merge.
 
 ## Things To Leave Unchanged
 
@@ -178,7 +182,7 @@ Validation performed:
 - [ ] Generic structures: Construction Yard, Ore Refinery, Silo, Power Plant, Advanced Power Plant, War Factory, Airfield, Helipad, Service Depot, walls, defenses.
 - [ ] Resources: Ore, Gems, Valuable Minerals, unless later art direction wants a deeper reskin.
 - [ ] Map filenames and internal ids.
-- [ ] Actor ids, sequence ids, weapon ids, voice set ids, and prerequisites.
+- [ ] Actor ids, sequence ids, weapon ids, and voice set ids. Some faction prerequisite providers are intentionally extended so two visible factions get all former subfaction specials.
 
 ## Suggested Implementation Scope
 

@@ -1,0 +1,92 @@
+# Merge each side's former country-specific tech into one visible faction.
+
+FACT:
+	ProvidesPrerequisite@openai-england:
+		Factions: allies
+		Prerequisite: structures.england
+	ProvidesPrerequisite@openai-france:
+		Factions: allies
+		Prerequisite: structures.france
+	ProvidesPrerequisite@openai-germany:
+		Factions: allies
+		Prerequisite: structures.germany
+	ProvidesPrerequisite@anthropic-russia:
+		Factions: soviet
+		Prerequisite: structures.russia
+	ProvidesPrerequisite@anthropic-ukraine:
+		Factions: soviet
+		Prerequisite: structures.ukraine
+
+TENT:
+	ProvidesPrerequisite@openai-england:
+		Factions: allies
+		Prerequisite: infantry.england
+	ProvidesPrerequisite@openai-france:
+		Factions: allies
+		Prerequisite: infantry.france
+	ProvidesPrerequisite@openai-germany:
+		Factions: allies
+		Prerequisite: infantry.germany
+
+BARR:
+	ProvidesPrerequisite@anthropic-russia:
+		Factions: soviet
+		Prerequisite: infantry.russia
+	ProvidesPrerequisite@anthropic-ukraine:
+		Factions: soviet
+		Prerequisite: infantry.ukraine
+
+WEAP:
+	ProvidesPrerequisite@openai-england:
+		Factions: allies
+		Prerequisite: vehicles.england
+	ProvidesPrerequisite@openai-france:
+		Factions: allies
+		Prerequisite: vehicles.france
+	ProvidesPrerequisite@openai-germany:
+		Factions: allies
+		Prerequisite: vehicles.germany
+	ProvidesPrerequisite@anthropic-russia:
+		Factions: soviet
+		Prerequisite: vehicles.russia
+	ProvidesPrerequisite@anthropic-ukraine:
+		Factions: soviet
+		Prerequisite: vehicles.ukraine
+
+SYRD:
+	ProvidesPrerequisite@openai-england:
+		Factions: allies
+		Prerequisite: ships.england
+	ProvidesPrerequisite@openai-france:
+		Factions: allies
+		Prerequisite: ships.france
+	ProvidesPrerequisite@openai-germany:
+		Factions: allies
+		Prerequisite: ships.germany
+
+SPEN:
+	ProvidesPrerequisite@anthropic-russia:
+		Factions: soviet
+		Prerequisite: ships.russia
+	ProvidesPrerequisite@anthropic-ukraine:
+		Factions: soviet
+		Prerequisite: ships.ukraine
+
+HPAD:
+	ProvidesPrerequisite@openai-england:
+		Factions: allies
+		Prerequisite: aircraft.england
+	ProvidesPrerequisite@openai-france:
+		Factions: allies
+		Prerequisite: aircraft.france
+	ProvidesPrerequisite@openai-germany:
+		Factions: allies
+		Prerequisite: aircraft.germany
+
+AFLD:
+	ProvidesPrerequisite@anthropic-russia:
+		Factions: soviet
+		Prerequisite: aircraft.russia
+	ProvidesPrerequisite@anthropic-ukraine:
+		Factions: soviet
+		Prerequisite: aircraft.ukraine
