@@ -5,3 +5,8 @@
 
 ^Sidebar:
 	Image: bits/ui/sidebar.png
+
+^LoadScreen:
+	Image: bits/ui/loadscreen.png
+	Image2x: bits/ui/loadscreen-2x.png
+	Image3x: bits/ui/loadscreen-3x.png
