@@ -1,0 +1,10 @@
+Speech:
+	Notifications:
+		AbombAvailable: agi-avail
+		AbombLaunchDetected: agi-detected
+		AbombPrepping: agi-training
+		AbombReady: agi-ready
+		AtomBombLaunchDetected: agi-detected
+		AtomBombPrepping: agi-training
+		IronCurtainCharging: ea-temple-charging
+		IronCurtainReady: ea-temple-ready

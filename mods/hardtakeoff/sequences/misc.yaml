@@ -1,0 +1,6 @@
+# Reuse RA art assets, but pick a less nuclear-looking button for AGI.
+icon:
+	abomb:
+		Filename: gpssicon.shp
+	invuln:
+		Filename: infxicon.shp

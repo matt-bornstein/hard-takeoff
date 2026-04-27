@@ -68,10 +68,10 @@ These are the lightweight conversion's main non-faction unit renames. Keep the a
 - [ ] [both] `Ant` - Giant Ant -> Agent.
 - [ ] [allies] `SPY` - Spy -> Soham.
 - [ ] [allies] `E7` - Tanya -> Karpathy.
-- [ ] [allies] `MEDI` - Medic -> Product Manager.
+- [ ] [allies] `MEDI` - Medic -> HR Manager.
 - [ ] [allies] `MECH` - Mechanic -> SRE.
 - [ ] [soviet] `DOG` - Attack Dog -> Yudkowski.
-- [ ] [soviet] `E4` - Flame Infantry -> ??.
+- [ ] [soviet] `E4` - Flame Infantry -> Developer Relations.
 - [ ] [soviet] `THF` - Thief -> ??.
 - [ ] [soviet] `SHOK` - Shock Trooper -> Effective Altruist.
 - [ ] [campaign] `EINSTEIN` - Prof. Einstein -> Ilya.
@@ -129,6 +129,43 @@ Keep all existing audio cue names and most voice lines. Only change visible text
 - [ ] Any EVA line saying "Soviet" -> "Anthropic".
 - [ ] Any campaign-specific voice line naming England, France, Germany, Russia, or Ukraine -> replace with the corresponding OpenAI/Anthropic team name.
 - [ ] Keep generic military notifications unchanged: unit ready, building, construction complete, low power, base under attack, Chronosphere ready. Override atom bomb notifications as AGI notifications and Iron Curtain notifications as EA Temple notifications.
+
+## Implemented Presentation Assets
+
+These items have been implemented in the `hardtakeoff` mod package.
+
+- [x] Created the mod shell at `mods/hardtakeoff/mod.yaml`, mounted alongside `common` and `ra`, and set `MOD_ID="hardtakeoff"` in `mod.config`.
+- [x] Added Fluent overrides in `mods/hardtakeoff/fluent/ra.ftl` and `mods/hardtakeoff/fluent/rules.ftl`.
+- [x] Added notification audio mapping in `mods/hardtakeoff/audio/notifications.yaml`.
+- [x] Generated replacement spoken notification assets in `mods/hardtakeoff/audio/`: `agi-avail.wav`, `agi-ready.wav`, `agi-training.wav`, `agi-detected.wav`, `ea-temple-charging.wav`, and `ea-temple-ready.wav`.
+- [x] Added mission group relabeling in `mods/hardtakeoff/missions.yaml`.
+- [x] Added `mods/hardtakeoff/rules/infantry.yaml` so `E1R1` and `E3R1` can have distinct visible names.
+- [x] Added support icon overrides in `mods/hardtakeoff/sequences/misc.yaml`.
+- [x] Added infantry production icon overrides in `mods/hardtakeoff/sequences/infantry.yaml`.
+- [x] Stored extracted original RA infantry icon sources in `mods/hardtakeoff/source-icons/original/`.
+- [x] Stored editable original icon PNGs in `mods/hardtakeoff/source-icons/original/png/` and original `.shp` files plus `temperat.pal` in `mods/hardtakeoff/source-icons/original/shp/`.
+
+Current production icon files in `mods/hardtakeoff/bits/icons/`:
+
+- [x] `e1icon-0000.png` -> `researcher.png` with label `RESEARCHER`.
+- [x] `e2icon-0000.png` -> `intern.png` with label `INTERN`.
+- [x] `e3icon-0000.png` -> `mts.png` with label `MEMBER OF` / `TECHNICAL STAFF`.
+- [x] `e6icon-0000.png` -> `infra-engineer.png` with label `INFRA ENG.`.
+- [x] `zombicon-0000.png` -> `chatbot.png` with label `CHATBOT`.
+- [x] `anticon-0000.png` -> `agent.png` with label `AGENT`.
+- [x] `spyicon-0000.png` -> `soham.png` with label `SOHAM`.
+- [x] `e7icon-0000.png` -> `karpathy.png` with label `KARPATHY`.
+- [x] `mediicon-0000.png` -> `hr-manager.png` with label `HR MANAGER`.
+- [x] `mechicon-0000.png` -> `sre.png` with label `SRE`.
+- [x] `dogicon-0000.png` -> `yudkowsky.png` with label `YUDKOWSKY`.
+- [x] `e4icon-0000.png` -> `dev-rel.png` with label `DEVELOPER` / `RELATIONS`.
+- [x] `shokicon-0000.png` -> `effective-altruist.png` with label `EFFECTIVE` / `ALTRUIST`.
+
+Validation performed:
+
+- [x] `make` completed successfully after creating the mod.
+- [x] `./utility.sh --check-yaml` passed after adding text/audio/icon overrides.
+- [x] `./launch-game.sh` loaded `hardtakeoff` successfully.
 
 ## Things To Leave Unchanged
 

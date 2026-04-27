@@ -1,0 +1,55 @@
+e1:
+	icon:
+		Filename: hardtakeoff|bits/icons/researcher.png
+
+e2:
+	icon:
+		Filename: hardtakeoff|bits/icons/intern.png
+
+e3:
+	icon:
+		Filename: hardtakeoff|bits/icons/mts.png
+
+e4:
+	icon:
+		Filename: hardtakeoff|bits/icons/dev-rel.png
+
+e6:
+	icon:
+		Filename: hardtakeoff|bits/icons/infra-engineer.png
+
+spy:
+	icon:
+		Filename: hardtakeoff|bits/icons/soham.png
+
+e7:
+	icon:
+		Filename: hardtakeoff|bits/icons/karpathy.png
+
+medi:
+	icon:
+		Filename: hardtakeoff|bits/icons/hr-manager.png
+
+mech:
+	icon:
+		Filename: hardtakeoff|bits/icons/sre.png
+
+dog:
+	icon:
+		Filename: hardtakeoff|bits/icons/yudkowsky.png
+
+thf:
+	icon:
+		Filename: hardtakeoff|bits/icons/unknown-thief.png
+
+shok:
+	icon:
+		Filename: hardtakeoff|bits/icons/effective-altruist.png
+
+zombie:
+	icon:
+		Filename: hardtakeoff|bits/icons/chatbot.png
+
+ant:
+	icon:
+		Filename: hardtakeoff|bits/icons/agent.png
