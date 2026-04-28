@@ -1,6 +1,6 @@
 e1:
 	icon:
-		Filename: hardtakeoff|bits/icons/researcher.png
+		Filename: hardtakeoff|bits/icons/research-engineer.png
 
 e2:
 	icon:
@@ -8,7 +8,7 @@ e2:
 
 e3:
 	icon:
-		Filename: hardtakeoff|bits/icons/mts.png
+		Filename: hardtakeoff|bits/icons/research-scientist.png
 
 e4:
 	icon:
@@ -40,11 +40,11 @@ dog:
 
 thf:
 	icon:
-		Filename: hardtakeoff|bits/icons/unknown-thief.png
+		Filename: hardtakeoff|bits/icons/distiller.png
 
 shok:
 	icon:
-		Filename: hardtakeoff|bits/icons/effective-altruist.png
+		Filename: hardtakeoff|bits/icons/mts.png
 
 zombie:
 	icon:

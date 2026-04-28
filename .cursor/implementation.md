@@ -60,11 +60,11 @@ Only rename labels in this section that explicitly include Allied/Soviet/country
 
 These are the lightweight conversion's main non-faction unit renames. Keep the actor ids and gameplay unchanged.
 
-- [ ] [both] `E1` - Rifle Infantry -> Researcher.
-- [ ] [both] `E1R1` - Rifle Infantry variant -> Senior Researcher.
+- [ ] [both] `E1` - Rifle Infantry -> Research Engineer
+- [ ] [both] `E1R1` - Rifle Infantry variant -> Senior Research Engineer.
 - [ ] [both] `E2` - Grenadier -> Intern.
-- [ ] [both] `E3` - Rocket Soldier -> Member of Technical Staff.
-- [ ] [both] `E3R1` - Rocket Soldier variant -> Crazy Member of Technical Staff.
+- [ ] [both] `E3` - Rocket Soldier -> Research Scientist.
+- [ ] [both] `E3R1` - Rocket Soldier variant -> Crazy Research Scientist.
 - [ ] [both] `E6` - Engineer -> Infra Engineer.
 - [ ] [both] `Zombie` - Zombie -> Chatbot.
 - [ ] [both] `Ant` - Giant Ant -> Agent.
@@ -74,8 +74,8 @@ These are the lightweight conversion's main non-faction unit renames. Keep the a
 - [ ] [allies] `MECH` - Mechanic -> SRE.
 - [ ] [soviet] `DOG` - Attack Dog -> Yudkowski.
 - [ ] [soviet] `E4` - Flame Infantry -> Developer Relations.
-- [ ] [soviet] `THF` - Thief -> ??.
-- [ ] [soviet] `SHOK` - Shock Trooper -> Effective Altruist.
+- [ ] [soviet] `THF` - Thief -> Distiller.
+- [ ] [soviet] `SHOK` - Shock Trooper -> Member of Technical Staff.
 - [ ] [campaign] `EINSTEIN` - Prof. Einstein -> Ilya.
 
 ## Support Power Name Overrides

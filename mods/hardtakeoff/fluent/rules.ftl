@@ -84,13 +84,13 @@ actor-dog =
       Weak vs Vehicles and Aircraft
 
 actor-e1 =
-    .name = Researcher
+    .name = Research Engineer
     .description =
     General-purpose infantry.
       Strong vs Infantry
       Weak vs Vehicles and Aircraft
 
-actor-e1r1-name = Senior Researcher
+actor-e1r1-name = Senior Research Engineer
 
 actor-e2 =
     .name = Intern
@@ -100,16 +100,16 @@ actor-e2 =
       Weak vs Vehicles and Aircraft
 
 actor-e3 =
-    .name = Member of Technical Staff
+    .name = Research Scientist
     .description =
     Anti-tank/Anti-aircraft infantry.
       Strong vs Vehicles and Aircraft
       Weak vs Infantry
 
-actor-e3r1-name = Crazy Member of Technical Staff
+actor-e3r1-name = Crazy Research Scientist
 
 actor-e4 =
-    .name = ??
+    .name = Developer Relations
     .description =
     Advanced anti-structure unit.
       Strong vs Infantry and Buildings
@@ -148,7 +148,7 @@ actor-e7 =
       Special Ability: Destroys buildings with C4
 
 actor-medi =
-    .name = Product Manager
+    .name = HR Manager
     .description =
     Heals nearby infantry.
       Unarmed
@@ -163,14 +163,14 @@ actor-mech =
 actor-einstein-name = Ilya
 
 actor-thf =
-    .name = ??
+    .name = Distiller
     .description =
     Steals enemy credits.
     Hijacks enemy vehicles.
       Unarmed
 
 actor-shok =
-    .name = Effective Altruist
+    .name = Member of Technical Staff
     .description =
     Elite infantry with portable Tesla coils.
       Strong vs Infantry and Vehicles
