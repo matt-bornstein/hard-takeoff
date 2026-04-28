@@ -28,11 +28,13 @@ This version assumes a minimal conversion: Anthropic and OpenAI are literally at
 
 Keep the mechanical descriptions intact, but replace country/faction framing.
 
-- [ ] England: Counterintelligence -> OpenAI: Counterintelligence.
-- [ ] France: Deception -> OpenAI: Deception.
-- [ ] Germany: Chronoshift Technology -> OpenAI: Chronoshift Technology.
-- [ ] Russia: Tesla Weapons -> Anthropic: Tesla Weapons.
-- [ ] Ukraine: Demolitions -> Anthropic: Demolitions.
+- [x] OpenAI visible faction tooltip lists all former Allied specials: Soham, Mobile Gap Generator, fake structures, Phase Transport, Advanced Chronoshift, and Chrono Tank.
+- [x] Anthropic visible faction tooltip lists all former Soviet specials: Tesla Tank, Effective Altruist, Parabombs, and Demolition Truck.
+- [x] England: Counterintelligence -> OpenAI: Counterintelligence; hidden from selection.
+- [x] France: Deception -> OpenAI: Deception; hidden from selection.
+- [x] Germany: Chronoshift Technology -> OpenAI: Chronoshift Technology; hidden from selection.
+- [x] Russia: Tesla Weapons -> Anthropic: Tesla Weapons; hidden from selection.
+- [x] Ukraine: Demolitions -> Anthropic: Demolitions; hidden from selection.
 - [ ] Random Country -> Random Faction.
 - [ ] Random Allied Country -> Random OpenAI Team.
 - [ ] Random Soviet Country -> Random Anthropic Team.
@@ -96,8 +98,8 @@ These keep the original support-power mechanics but change the visible concept.
 
 ## Lobby, UI, and Chrome Text
 
-- [ ] Side selection label: Allies -> OpenAI.
-- [ ] Side selection label: Soviet -> Anthropic.
+- [x] Side category labels remain `Allies` and `Soviets`.
+- [x] Selectable faction names are `OpenAI` under Allies and `Anthropic` under Soviets.
 - [ ] Country/faction picker wording: Country -> Team or Faction.
 - [ ] Random Allied Country -> Random OpenAI Team.
 - [ ] Random Soviet Country -> Random Anthropic Team.
@@ -107,6 +109,7 @@ These keep the original support-power mechanics but change the visible concept.
 - [ ] Soviet player/sidebar labels -> Anthropic labels.
 - [ ] Allied victory/defeat strings, if any -> OpenAI victory/defeat strings.
 - [ ] Soviet victory/defeat strings, if any -> Anthropic victory/defeat strings.
+- [x] Main menu title string `label-openra` -> `Hard Takeoff`.
 
 ## Maps and Missions
 
@@ -146,6 +149,14 @@ These items have been implemented in the `hardtakeoff` mod package.
 - [x] Added infantry production icon overrides in `mods/hardtakeoff/sequences/infantry.yaml`.
 - [x] Stored extracted original RA infantry icon sources in `mods/hardtakeoff/source-icons/original/`.
 - [x] Stored editable original icon PNGs in `mods/hardtakeoff/source-icons/original/png/` and original `.shp` files plus `temperat.pal` in `mods/hardtakeoff/source-icons/original/shp/`.
+- [x] Added `mods/hardtakeoff/fluent/chrome.ftl` to retitle the main menu from `OpenRA` to `Hard Takeoff`.
+- [x] Added `mods/hardtakeoff/chrome.yaml` to override `^Glyphs`, `^Sidebar`, and `^LoadScreen`.
+- [x] Added custom OpenAI/Anthropic flags by composing edited flag slots into `mods/hardtakeoff/bits/ui/glyphs.png`, `glyphs-2x.png`, and `glyphs-3x.png`.
+- [x] Kept editable source flag inputs in `mods/hardtakeoff/bits/ui/flags/flag-openai.png` and `mods/hardtakeoff/bits/ui/flags/flag-anthropic.png`.
+- [x] Added custom sidebar sheet at `mods/hardtakeoff/bits/ui/sidebar.png`.
+- [x] Added custom loadscreen sheets at `mods/hardtakeoff/bits/ui/loadscreen.png`, `loadscreen-2x.png`, and `loadscreen-3x.png`.
+- [x] Stored extracted original RA UI sheets and crops in `mods/hardtakeoff/source-ui/original/`.
+- [x] Documented original RA UI source images in `mods/hardtakeoff/source-ui/original/README.md`.
 
 Current production icon files in `mods/hardtakeoff/bits/icons/`:
 
@@ -170,6 +181,8 @@ Validation performed:
 - [x] `./utility.sh --check-yaml` passed after adding text/audio/icon overrides.
 - [x] `./utility.sh --check-yaml` passed after merging subfactions into two selectable factions.
 - [x] `./launch-game.sh` loaded `hardtakeoff` successfully after the two-faction merge.
+- [x] `./utility.sh --check-yaml` passed after adding faction glyph overrides, custom sidebar, custom loadscreen, main menu title, and faction tooltips.
+- [x] `./launch-game.sh` loaded `hardtakeoff` successfully at `1280x720` after the restored remote reset.
 
 ## Things To Leave Unchanged
 
