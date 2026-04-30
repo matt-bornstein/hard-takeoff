@@ -70,7 +70,7 @@ These are the lightweight conversion's main non-faction unit renames. Keep the a
 - [ ] [both] `Ant` - Giant Ant -> Agent.
 - [ ] [allies] `SPY` - Spy -> Soham.
 - [ ] [allies] `E7` - Tanya -> Karpathy.
-- [ ] [allies] `MEDI` - Medic -> HR Manager.
+- [ ] [allies] `MEDI` - Medic -> Alignment.
 - [ ] [allies] `MECH` - Mechanic -> SRE.
 - [ ] [soviet] `DOG` - Attack Dog -> Yudkowski.
 - [ ] [soviet] `E4` - Flame Infantry -> Developer Relations.

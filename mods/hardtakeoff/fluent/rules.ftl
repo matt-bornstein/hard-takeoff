@@ -148,7 +148,7 @@ actor-e7 =
       Special Ability: Destroys buildings with C4
 
 actor-medi =
-    .name = HR Manager
+    .name = Alignment
     .description =
     Heals nearby infantry.
       Unarmed
