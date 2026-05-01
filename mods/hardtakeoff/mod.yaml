@@ -114,7 +114,7 @@ Chrome:
 	ra|chrome.yaml
 	hardtakeoff|chrome.yaml
 
-Assemblies: OpenRA.Mods.Common.dll, OpenRA.Mods.Cnc.dll
+Assemblies: OpenRA.Mods.Common.dll, OpenRA.Mods.Cnc.dll, OpenRA.Mods.Example.dll
 
 ChromeLayout:
 	common|chrome/ingame.yaml
@@ -215,7 +215,7 @@ Hotkeys:
 	common|hotkeys/control-groups.yaml
 	ra|hotkeys.yaml
 
-LoadScreen: LogoStripeLoadScreen
+LoadScreen: HardTakeoffLoadScreen
 	Image: hardtakeoff|bits/ui/loadscreen.png
 	Image2x: hardtakeoff|bits/ui/loadscreen-2x.png
 	Image3x: hardtakeoff|bits/ui/loadscreen-3x.png

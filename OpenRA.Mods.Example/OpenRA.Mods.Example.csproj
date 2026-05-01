@@ -22,4 +22,8 @@
 		</None>
 	</ItemGroup>
 
+	<Target Name="BuildHardTakeoffIntroNative" BeforeTargets="Build" Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+		<Exec Command="clang -dynamiclib -fobjc-arc -framework Foundation -framework AVFoundation -framework CoreFoundation -framework CoreGraphics -framework CoreMedia -framework CoreVideo &quot;$(MSBuildProjectDirectory)/../native/macos/HardTakeoffIntro.m&quot; -o &quot;$(TargetDir)/libHardTakeoffIntro.dylib&quot;" />
+	</Target>
+
 </Project>
