@@ -152,6 +152,14 @@ endif
 else
 	@find . -maxdepth 1 -name '*.sln' -exec $(DOTNET) build -c ${CONFIGURATION} -p:TargetPlatform=$(TARGETPLATFORM) \;
 endif
+# .NET 6 on macOS resolves DllImport("lua51") via NativeLibrary.Load, which
+# searches for `liblua51.dylib` (with the `lib` prefix) and ignores Mono's
+# DllMap config in Eluant.dll.config. The engine ships `lua51.dylib` only,
+# so copy the arch-correct copy from the platform subfolder up to engine/bin
+# under the .NET-friendly name. Without this the shellmap crashes on launch.
+ifneq ($(filter osx-%,$(TARGETPLATFORM)),)
+	@cp -f $(ENGINE_DIRECTORY)/bin/$(TARGETPLATFORM)/lua51.dylib $(ENGINE_DIRECTORY)/bin/liblua51.dylib
+endif
 
 clean: engine
 ifneq ("$(MOD_SOLUTION_FILES)","")
