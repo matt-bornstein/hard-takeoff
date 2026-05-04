@@ -32,6 +32,10 @@ _ReSharper.*/
 # Mac OS X
 .DS_Store
 
+# Packaging output (DMG, etc.)
+build/
+*.dmg
+
 # SublimeText
 *.sublime-project
 *.sublime-workspace

@@ -13,6 +13,7 @@ FileSystem: ContentInstallerFileSystem
 		$hardtakeoff: hardtakeoff
 		^EngineDir|mods/ra: ra
 		^EngineDir|mods/common: common
+		~^EngineDir|Content/ra/v2/: content
 		~^SupportDir|Content/ra/v2/: content
 		common|scripts
 		ra|scripts

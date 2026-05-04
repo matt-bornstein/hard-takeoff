@@ -81,12 +81,9 @@ namespace OpenRA.Mods.Example.HardTakeoff
 			if (Environment.GetEnvironmentVariable("HARDTAKEOFF_SKIP_INTRO") == "1")
 				return;
 
-			var videoPath = Path.GetFullPath(Path.Combine(Platform.EngineDir, "..", "mods", "hardtakeoff", "bits", "ui", "hard-takeoff.mp4"));
-			if (!File.Exists(videoPath))
-			{
-				Console.WriteLine($"Hard Takeoff intro not found: {videoPath}");
+			var videoPath = ResolveIntroPath();
+			if (videoPath == null)
 				return;
-			}
 
 			if (!NativeIntro.TryOpen(videoPath, out var videoWidth, out var videoHeight, out var duration))
 			{
@@ -135,6 +132,37 @@ namespace OpenRA.Mods.Example.HardTakeoff
 				NativeIntro.Stop();
 				sheet?.Dispose();
 			}
+		}
+
+		// The intro mp4 lives at different on-disk locations depending on how the mod is launched:
+		//   - Dev (./launch-game.sh):  EngineDir = ./engine,             mods at ./mods/
+		//   - Packaged macOS .app:     EngineDir = Contents/Resources/,  mods at Contents/Resources/mods/
+		// Try the packaged layout first (no parent traversal), then fall back to the dev layout,
+		// then honor an explicit HARDTAKEOFF_INTRO_PATH override.
+		static string ResolveIntroPath()
+		{
+			var overridePath = Environment.GetEnvironmentVariable("HARDTAKEOFF_INTRO_PATH");
+			if (!string.IsNullOrEmpty(overridePath) && File.Exists(overridePath))
+				return Path.GetFullPath(overridePath);
+
+			string[] candidates =
+			{
+				Path.Combine(Platform.EngineDir, "mods", "hardtakeoff", "bits", "ui", "hard-takeoff.mp4"),
+				Path.Combine(Platform.EngineDir, "..", "mods", "hardtakeoff", "bits", "ui", "hard-takeoff.mp4"),
+			};
+
+			foreach (var candidate in candidates)
+			{
+				var resolved = Path.GetFullPath(candidate);
+				if (File.Exists(resolved))
+					return resolved;
+			}
+
+			Console.WriteLine("Hard Takeoff intro not found. Searched:");
+			foreach (var candidate in candidates)
+				Console.WriteLine($"  {Path.GetFullPath(candidate)}");
+
+			return null;
 		}
 
 		static void CopyFrameIntoTexture(byte[] frame, byte[] texture, int width, int height, int textureWidth)
