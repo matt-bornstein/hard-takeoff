@@ -36,6 +36,9 @@ _ReSharper.*/
 build/
 *.dmg
 
+# Local venv used by packaging/regenerate-roster.sh
+/.venv-roster/
+
 # SublimeText
 *.sublime-project
 *.sublime-workspace
