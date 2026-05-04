@@ -4,31 +4,31 @@ overview: Layer a "local singularity" mechanic on top of vanilla RA. Stock conqu
 todos:
   - id: revert_powers
     content: Revert Fluent + audio overrides for Iron Curtain, Atom Bomb, Missile Silo, Invulnerability; rebind agi-avail/agi-training/agi-ready to AgiAvailable/AgiTraining/AgiAchieved notifications and add notification-agi-* text strings
-    status: pending
+    status: completed
   - id: rename_datacenter
     content: Rename ATEK/STEK to Data Center with explicit per-side descriptions (ATEK calls out GPS, STEK does not), simplify prereqs to anypower only, set power to -100, add ^DisableOnLowPower to STEK, keep techcenter prereq; bump APWR output to +300
-    status: pending
+    status: completed
   - id: rsi_building
     content: Add RSI Nexus building (faction-tinted, BuildLimit:1, -1000 power, GenericName, MapEditorData, gated on 10 functional Data Centers)
-    status: pending
+    status: completed
   - id: agi_unit
     content: Add AGI infantry unit (unarmed, BuildLimit:1, HP 10000, GenericName, no techlevel filter, provides 'agi-alive' prerequisite while alive)
-    status: pending
+    status: completed
   - id: custom_traits
     content: Implement GrantPrerequisiteOnActorCount, GrantPrerequisiteOnPositivePower, PlaysGlobalSpeechOnAddedToWorld, PlaysGlobalSpeechOnProductionStarted C# traits (4 total)
-    status: pending
+    status: completed
   - id: singularity_multipliers
     content: Add ProductionCostMultiplier + ProductionTimeMultiplier (Multiplier 0, Prerequisites agi-alive) on broad buildable base templates (^Building, ^Soldier, ^Tank, ^Vehicle, ^Plane, ^Helicopter, ^Ship, ^Wall) so AGI-alive collapses cost/time to 0 for the owner
-    status: pending
+    status: completed
   - id: economy
     content: 10x ore/gem values via PlayerResources.ResourceValues; 10x ore regen via SeedsResource.Interval=7 on TIBR/GMINE
-    status: pending
+    status: completed
   - id: art
     content: Generate AGI sidebar icon, RSI Nexus production icon, faction-tinted RSI Nexus building sprites (white OpenAI / black Anthropic), and a custom 8-direction AGI body sprite as a PngSheet
     status: pending
   - id: wire_modyaml
     content: Register new misc.yaml, defaults.yaml override, sequences/structures.yaml in mod.yaml; insert hardtakeoff|rules/defaults.yaml immediately after ra|rules/defaults.yaml
-    status: pending
+    status: in_progress
   - id: validate
     content: make + check-yaml + launch-game smoke tests for all new behavior, including spy infiltration of Data Center / RSI / support-power buildings
     status: pending

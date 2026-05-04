@@ -32,6 +32,10 @@
 		ResourceValues:
 			Ore: 250
 			Gems: 500
+
+# Singularity-specific player traits live on Player (not ^BasePlayer) so they
+# stay off EditorPlayer, which has no PowerManager / production queues.
+Player:
 	# Grants `datacenter-count` once the player has 10 functional Data Centers.
 	GrantPrerequisiteOnActorCount@DATACENTER_GATE:
 		Prerequisite: datacenter-count

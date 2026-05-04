@@ -58,7 +58,7 @@ namespace OpenRA.Mods.Example.HardTakeoff
 			var queues = owner.PlayerActor.TraitsImplementing<ProductionQueue>();
 			foreach (var queue in queues)
 			{
-				if (queue.IsTraitDisabled)
+				if (!queue.Enabled)
 					continue;
 
 				foreach (var item in queue.AllQueued())

@@ -53,3 +53,55 @@ zombie:
 ant:
 	icon:
 		Filename: hardtakeoff|bits/icons/agent.png
+
+# AGI body sprite. A single-frame angelic figure (32x48 PngSheet) reused
+# across every sub-sequence the engine looks up: WithInfantryBody walks
+# stand / stand2 / idle1 / idle2 / run, WithDeathAnimation iterates die1-6,
+# Parachutable wants parachute. They all alias the same one frame so the
+# figure always faces the camera regardless of movement direction.
+# Facings: 1 collapses the 8-direction quantization. ^Soldier inherits no
+# shoot/prone-shoot requirements (AGI is unarmed) so those are omitted; the
+# leftover prone-* / take-cover warning is harmless.
+agi:
+	Defaults:
+		Filename: hardtakeoff|bits/infantry/agi.png
+	stand:
+		Facings: 1
+	stand2:
+		Facings: 1
+	idle1:
+		Facings: 1
+		Tick: 120
+	idle2:
+		Facings: 1
+		Tick: 120
+	run:
+		Facings: 1
+		Tick: 100
+	prone-stand:
+		Facings: 1
+	prone-stand2:
+		Facings: 1
+	prone-run:
+		Facings: 1
+		Tick: 100
+	liedown:
+		Facings: 1
+	standup:
+		Facings: 1
+	parachute:
+	die1:
+	die2:
+	die3:
+	die4:
+	die5:
+	die6:
+	die-crushed:
+		Filename: corpse1.tem
+		TilesetFilenames:
+			SNOW: corpse1.sno
+		Length: *
+		Tick: 1600
+		ZOffset: -511
+	icon:
+		Filename: hardtakeoff|bits/icons/agi.png

@@ -1,0 +1,63 @@
+# Faction-tinted RSI Nexus sprites.
+#
+# `idle` and `damaged-idle` use our custom 96x144 PngSheets in
+# bits/structures/rsi-{openai,anthropic}.png. Each sheet is a single frame
+# (idle == damaged-idle for now); WithMakeAnimation hands off to the stock
+# Tech Center build-up animation (atekmake / stekmake) since composing a
+# full 2x2 isometric construction sequence is out of scope for this drop.
+# Bibs likewise reuse the stock Tech Center bib tiles.
+#
+# `rsi` is the actor's RenderSprites default image; FactionImages overrides
+# it per-faction at runtime, but it must still resolve through the default
+# pipeline so we keep a no-faction fallback identical to rsi-openai.
+
+rsi:
+	Defaults:
+		Filename: hardtakeoff|bits/structures/rsi-openai.png
+	idle:
+	damaged-idle:
+	make:
+		Filename: atekmake.shp
+		Length: *
+	bib:
+		Filename: bib3.tem
+		TilesetFilenames:
+			SNOW: bib3.sno
+			DESERT: bib3.des
+		Length: *
+	icon:
+		Filename: hardtakeoff|bits/icons/rsi.png
+
+rsi-openai:
+	Defaults:
+		Filename: hardtakeoff|bits/structures/rsi-openai.png
+	idle:
+	damaged-idle:
+	make:
+		Filename: atekmake.shp
+		Length: *
+	bib:
+		Filename: bib3.tem
+		TilesetFilenames:
+			SNOW: bib3.sno
+			DESERT: bib3.des
+		Length: *
+	icon:
+		Filename: hardtakeoff|bits/icons/rsi.png
+
+rsi-anthropic:
+	Defaults:
+		Filename: hardtakeoff|bits/structures/rsi-anthropic.png
+	idle:
+	damaged-idle:
+	make:
+		Filename: stekmake.shp
+		Length: *
+	bib:
+		Filename: bib2.tem
+		TilesetFilenames:
+			SNOW: bib2.sno
+			DESERT: bib2.des
+		Length: *
+	icon:
+		Filename: hardtakeoff|bits/icons/rsi.png
