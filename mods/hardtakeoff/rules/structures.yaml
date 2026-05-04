@@ -1,4 +1,34 @@
-# Merge each side's former country-specific tech into one visible faction.
+# Merge each side's former country-specific tech into one visible faction,
+# rename the Tech Centers to Data Centers, simplify their prereqs, and bump
+# Advanced Power Plants to +300 power output.
+
+# Tech Center -> Data Center: power-only prereq, smaller power draw, multi-buildable.
+# Each functional (powered) Data Center also grants the per-actor token
+# `datacenter-functional`, which the player-level GrantPrerequisiteOnActorCount
+# counts against the X=10 threshold.
+ATEK:
+	Buildable:
+		Prerequisites: anypower, ~structures.allies, ~techlevel.low
+	Power:
+		Amount: -100
+	ProvidesPrerequisite@functional:
+		Prerequisite: datacenter-functional
+		RequiresCondition: !disabled
+
+STEK:
+	Inherits@IDISABLE: ^DisableOnLowPower
+	Buildable:
+		Prerequisites: anypower, ~structures.soviet, ~techlevel.low
+	Power:
+		Amount: -100
+	ProvidesPrerequisite@functional:
+		Prerequisite: datacenter-functional
+		RequiresCondition: !disabled
+
+# Bump Advanced Power Plants from +200 to +300 to slightly tame late-game power sprawl.
+APWR:
+	Power:
+		Amount: 300
 
 FACT:
 	ProvidesPrerequisite@openai-england:
@@ -90,3 +120,57 @@ AFLD:
 	ProvidesPrerequisite@anthropic-ukraine:
 		Factions: soviet
 		Prerequisite: aircraft.ukraine
+
+# Recursive Self-Improvement Nexus: late-game superstructure that gates AGI.
+RSI:
+	Inherits: ^ScienceBuilding
+	Inherits@IDISABLE: ^DisableOnLowPowerOrPowerDown
+	Inherits@shape: ^2x2Shape
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 160
+		Prerequisites: datacenter-count, ~techlevel.high
+		BuildLimit: 1
+		Description: actor-rsi.description
+	Valued:
+		Cost: 3000
+	Tooltip:
+		Name: actor-rsi.name
+		GenericName: actor-rsi.generic-name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Selectable:
+		Bounds: 2048, 2048
+	Health:
+		HP: 90000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		MinRange: 4c0
+		Range: 5c0
+		RevealGeneratedShroud: False
+	RevealsShroud@GAPGEN:
+		Range: 4c0
+	Power:
+		Amount: -1000
+	ProvidesPrerequisite@rsi:
+		Prerequisite: rsi
+	RenderSprites:
+		Image: rsi
+		FactionImages:
+			allies: rsi-openai
+			england: rsi-openai
+			france: rsi-openai
+			germany: rsi-openai
+			soviet: rsi-anthropic
+			russia: rsi-anthropic
+			ukraine: rsi-anthropic
+	WithBuildingBib:
+	Targetable:
+		TargetTypes: GroundActor, Structure, C4, DetonateAttack, SpyInfiltrate
+	MapEditorData:
+		Categories: Building
+	PlaysGlobalSpeechOnAddedToWorld:
+		Notification: AgiAvailable
+		TextNotification: notification-agi-available

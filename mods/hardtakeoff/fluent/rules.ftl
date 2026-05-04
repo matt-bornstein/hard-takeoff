@@ -187,34 +187,12 @@ actor-ant =
     .description =
     Irradiated insect that grew to an abnormally large size.
 
+## AGI lifecycle notifications
+notification-agi-available = RSI Nexus online.
+notification-agi-training = Recursive self-improvement initiated.
+notification-agi-achieved = Singularity achieved.
+
 ## Structures and support powers
-notification-abomb-prepping = AGI training.
-notification-abomb-ready = AGI ready.
-notification-abomb-launch-detected = AGI detected.
-notification-iron-curtain-charging = EA Temple charging.
-notification-iron-curtain-ready = EA Temple ready.
-
-actor-mslo =
-    .name = MEGA Data Center
-    .description =
-    Provides AGI.
-    Requires power to operate.
-    Maximum of one can be built.
-      Special Ability: AGI
-    .nukepower-name = AGI
-    .nukepower-description = Launches AGI at the target location.
-
-actor-iron =
-    .name = EA Temple
-    .description =
-    Grants a group of units temporary
-    smugness.
-    Requires power to operate.
-    Maximum of one can be built.
-      Special Ability: Smugness
-    .grantexternalconditionpower-ironcurtain-name = Smugness
-    .grantexternalconditionpower-ironcurtain-description = Grants smugness to a group of units
-    for 20 seconds.
 
 actor-2tnk =
     .name = Medium Tank
@@ -233,15 +211,17 @@ actor-3tnk =
       Weak vs Infantry and Aircraft
 
 actor-atek =
-    .name = OpenAI Tech Center
+    .name = Data Center
     .description =
-    Provides advanced OpenAI technology.
+    OpenAI Data Center.
+    Provides advanced technology.
       Special Ability: GPS Satellite
 
 actor-stek =
-    .name = Anthropic Tech Center
+    .name = Data Center
     .description =
-    Provides advanced Anthropic technology.
+    Anthropic Data Center.
+    Provides advanced technology.
 
 actor-barr =
     .name = Anthropic Barracks
@@ -252,3 +232,19 @@ actor-tent =
     .name = OpenAI Barracks
     .description =
     Trains infantry.
+
+## RSI Nexus and AGI
+actor-rsi =
+    .name = RSI Nexus
+    .generic-name = Research Center
+    .description =
+    Houses recursive self-improvement research.
+    Required to train AGI.
+
+actor-agi =
+    .name = AGI
+    .generic-name = Researcher
+    .description =
+    While alive, all production for the owning player
+    is free and instant.
+    Unarmed.

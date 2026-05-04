@@ -73,12 +73,14 @@ MapFolders:
 
 Rules:
 	ra|rules/misc.yaml
+	hardtakeoff|rules/misc.yaml
 	ra|rules/ai.yaml
 	ra|rules/player.yaml
 	ra|rules/palettes.yaml
 	ra|rules/world.yaml
 	hardtakeoff|rules/world.yaml
 	ra|rules/defaults.yaml
+	hardtakeoff|rules/defaults.yaml
 	ra|rules/vehicles.yaml
 	ra|rules/husks.yaml
 	ra|rules/structures.yaml
@@ -95,6 +97,7 @@ Sequences:
 	ra|sequences/ships.yaml
 	ra|sequences/vehicles.yaml
 	ra|sequences/structures.yaml
+	hardtakeoff|sequences/structures.yaml
 	ra|sequences/infantry.yaml
 	hardtakeoff|sequences/infantry.yaml
 	ra|sequences/aircraft.yaml

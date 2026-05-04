@@ -25,3 +25,25 @@
 	Faction@randomsoviet:
 		Selectable: False
 		RandomFactionMembers: soviet
+
+^BasePlayer:
+	# 10x ore / gem economy.
+	PlayerResources:
+		ResourceValues:
+			Ore: 250
+			Gems: 500
+	# Grants `datacenter-count` once the player has 10 functional Data Centers.
+	GrantPrerequisiteOnActorCount@DATACENTER_GATE:
+		Prerequisite: datacenter-count
+		ActorTypes: atek, stek
+		Minimum: 10
+		RequireFunctional: true
+		CountedPrerequisite: datacenter-functional
+	# Grants `agi-power-positive` while the player's PowerManager reports Normal.
+	GrantPrerequisiteOnPositivePower@AGI_POWER:
+		Prerequisite: agi-power-positive
+	# Globally announce when any player queues an AGI for training.
+	PlaysGlobalSpeechOnProductionStarted@AGI_TRAINING:
+		ActorTypes: agi
+		Notification: AgiTraining
+		TextNotification: notification-agi-training

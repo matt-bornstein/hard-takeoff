@@ -1,0 +1,71 @@
+# Singularity multipliers: while the owning player holds the `agi-alive`
+# prerequisite (granted by an alive AGI infantry unit), every queued production
+# item costs 0 credits and finishes in 0 ticks. The cost-time fallback inside
+# ProductionQueue.GetBuildTime collapses time to 0 once cost is 0, but
+# ProductionTimeMultiplier@AGI is included as belt-and-suspenders for any actor
+# that sets a non-default BuildDuration.
+#
+# Templates targeted (broad coverage of all buildable categories in RA):
+#   ^Building   - structures, defenses, science buildings, tech buildings, fakes
+#   ^Wall       - walls (intentional: AGI-spammed walls are part of the flavor)
+#   ^Infantry   - all foot units (^Soldier inherits ^Infantry)
+#   ^Vehicle    - all vehicles (^TrackedVehicle inherits ^Vehicle)
+#   ^Ship       - naval (^Submarine inherits ^Ship)
+#   ^Plane      - fixed-wing aircraft
+#   ^Helicopter - rotary aircraft
+
+^Building:
+	ProductionCostMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+	ProductionTimeMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+
+^Wall:
+	ProductionCostMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+	ProductionTimeMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+
+^Infantry:
+	ProductionCostMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+	ProductionTimeMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+
+^Vehicle:
+	ProductionCostMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+	ProductionTimeMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+
+^Ship:
+	ProductionCostMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+	ProductionTimeMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+
+^Plane:
+	ProductionCostMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+	ProductionTimeMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+
+^Helicopter:
+	ProductionCostMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
+	ProductionTimeMultiplier@AGI:
+		Multiplier: 0
+		Prerequisites: agi-alive
