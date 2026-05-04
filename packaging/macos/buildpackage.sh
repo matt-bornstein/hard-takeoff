@@ -91,7 +91,7 @@ if [ ! -d "${OUTPUTDIR}" ]; then
 fi
 
 BUILTDIR="${PACKAGING_DIR}/build"
-PACKAGING_OSX_APP_NAME="OpenRA - ${PACKAGING_DISPLAY_NAME}.app"
+PACKAGING_OSX_APP_NAME="${PACKAGING_DISPLAY_NAME}.app"
 
 # Set the working dir to the location of this script
 cd "${PACKAGING_DIR}"
@@ -245,13 +245,24 @@ echo '
            set theViewOptions to the icon view options of container window
            set arrangement of theViewOptions to not arranged
            set icon size of theViewOptions to 72
-           set background picture of theViewOptions to file ".background:background.tiff"
+           -- Set background colour first so it is the fallback matte for any
+           -- area outside the picture (scrolled/resized windows). Then set the
+           -- picture, which takes precedence wherever it is drawn.
+           set background color of theViewOptions to {0, 0, 0}
+           set background picture of theViewOptions to POSIX file "/Volumes/'${PACKAGING_DISPLAY_NAME}'/.background/background.tiff"
+           update without registering applications
            make new alias file at container window to POSIX file "/Applications" with properties {name:"Applications"}
            set position of item "'${PACKAGING_OSX_APP_NAME}'" of container window to {'${PACKAGING_OSX_DMG_MOD_ICON_POSITION}'}
            set position of item "Applications" of container window to {'${PACKAGING_OSX_DMG_APPLICATION_ICON_POSITION}'}
-           set position of item ".background" of container window to {'${PACKAGING_OSX_DMG_HIDDEN_ICON_POSITION}'}
-           set position of item ".fseventsd" of container window to {'${PACKAGING_OSX_DMG_HIDDEN_ICON_POSITION}'}
-           set position of item ".VolumeIcon.icns" of container window to {'${PACKAGING_OSX_DMG_HIDDEN_ICON_POSITION}'}
+           try
+               set position of item ".background" of container window to {'${PACKAGING_OSX_DMG_HIDDEN_ICON_POSITION}'}
+           end try
+           try
+               set position of item ".fseventsd" of container window to {'${PACKAGING_OSX_DMG_HIDDEN_ICON_POSITION}'}
+           end try
+           try
+               set position of item ".VolumeIcon.icns" of container window to {'${PACKAGING_OSX_DMG_HIDDEN_ICON_POSITION}'}
+           end try
            update without registering applications
            delay 5
            close
