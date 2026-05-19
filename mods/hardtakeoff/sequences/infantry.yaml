@@ -54,48 +54,57 @@ ant:
 	icon:
 		Filename: hardtakeoff|bits/icons/agent.png
 
-# AGI body sprite. A single-frame angelic figure (32x48 PngSheet) reused
-# across every sub-sequence the engine looks up: WithInfantryBody walks
-# stand / stand2 / idle1 / idle2 / run, WithDeathAnimation iterates die1-6,
-# Parachutable wants parachute. They all alias the same one frame so the
-# figure always faces the camera regardless of movement direction.
-# Facings: 1 collapses the 8-direction quantization. ^Soldier inherits no
+# AGI body sprite. An 8-frame horizontal PngSheet (32x48 per frame, 256x48
+# total), one frame per OpenRA facing direction in clockwise order starting
+# from north: frame 0 = N, 1 = NE, 2 = E, 3 = SE, 4 = S, 5 = SW, 6 = W,
+# 7 = NW. The strip is sliced by the FrameSize / FrameAmount tEXt chunks
+# embedded in the PNG itself (added via Pillow), so each sub-sequence just
+# needs Facings: 8 and the engine picks the right frame for the unit's
+# heading. There is still no walk cycle - the figure rotates as it moves
+# but stays in the standing pose every tick. ^Soldier inherits no
 # shoot/prone-shoot requirements (AGI is unarmed) so those are omitted; the
 # leftover prone-* / take-cover warning is harmless.
 agi:
 	Defaults:
 		Filename: hardtakeoff|bits/infantry/agi.png
 	stand:
-		Facings: 1
+		Facings: 8
 	stand2:
-		Facings: 1
+		Facings: 8
 	idle1:
-		Facings: 1
+		Facings: 8
 		Tick: 120
 	idle2:
-		Facings: 1
+		Facings: 8
 		Tick: 120
 	run:
-		Facings: 1
+		Facings: 8
 		Tick: 100
 	prone-stand:
-		Facings: 1
+		Facings: 8
 	prone-stand2:
-		Facings: 1
+		Facings: 8
 	prone-run:
-		Facings: 1
+		Facings: 8
 		Tick: 100
 	liedown:
-		Facings: 1
+		Facings: 8
 	standup:
-		Facings: 1
+		Facings: 8
 	parachute:
+		Facings: 8
 	die1:
+		Facings: 8
 	die2:
+		Facings: 8
 	die3:
+		Facings: 8
 	die4:
+		Facings: 8
 	die5:
+		Facings: 8
 	die6:
+		Facings: 8
 	die-crushed:
 		Filename: corpse1.tem
 		TilesetFilenames:
