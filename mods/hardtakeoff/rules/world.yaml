@@ -45,6 +45,13 @@ Player:
 		Minimum: 10
 		RequireFunctional: true
 		CountedPrerequisite: datacenter-functional
+	# Mid-game threshold (5 functional Data Centers) used to unlock Karpathy.
+	GrantPrerequisiteOnActorCount@DATACENTER_MID:
+		Prerequisite: datacenter-count-mid
+		ActorTypes: atek, stek
+		Minimum: 5
+		RequireFunctional: true
+		CountedPrerequisite: datacenter-functional
 	# Grants `agi-power-positive` while the player's PowerManager reports Normal.
 	GrantPrerequisiteOnPositivePower@AGI_POWER:
 		Prerequisite: agi-power-positive

@@ -6,16 +6,32 @@ E3R1:
 	Tooltip:
 		Name: actor-e3r1-name
 
+# Karpathy (stock E7): mid-gated at 5 functional Data Centers so the elite
+# commando comes online roughly half-way through the AGI track, not from a
+# single Data Center. Stock prereqs were `~tent, atek, ~techlevel.high`;
+# we keep the barracks + tech-level filter and swap the single ATEK
+# requirement for the player-level `datacenter-count-mid` token granted
+# by GrantPrerequisiteOnActorCount@DATACENTER_MID in world.yaml.
+# Also provides the `karpathy` prerequisite while alive so AGI training
+# requires a living Karpathy.
+E7:
+	Buildable:
+		Prerequisites: ~tent, datacenter-count-mid, ~techlevel.high
+	ProvidesPrerequisite@karpathy-alive:
+		Prerequisite: karpathy
+
 # AGI: unarmed infantry whose mere existence collapses cost and build time
 # for its owning player to zero. Trained from any Barracks once an RSI Nexus,
-# 10 functional Data Centers, and net-positive power are all in place.
+# 10 functional Data Centers, a living Karpathy, and net-positive power are
+# all in place. Karpathy dying does not kill an already-alive AGI; it only
+# prevents training a new one.
 AGI:
 	Inherits: ^Soldier
 	Buildable:
 		Queue: Infantry
 		BuildAtProductionType: Soldier
 		BuildPaletteOrder: 200
-		Prerequisites: ~barracks, rsi, datacenter-count, agi-power-positive
+		Prerequisites: ~barracks, rsi, datacenter-count, karpathy, agi-power-positive
 		BuildLimit: 1
 		Description: actor-agi.description
 	Valued:
