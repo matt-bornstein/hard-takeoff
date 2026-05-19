@@ -1,9 +1,10 @@
-# 10x faster ore + gem regrowth. Stock SeedsResource.Interval is 75 ticks
-# (see engine/OpenRA.Mods.Common/Traits/SeedsResource.cs); 7 is ~10x faster.
+# ~5x faster ore + gem regrowth. Stock SeedsResource.Interval is 75 ticks
+# (see engine/OpenRA.Mods.Common/Traits/SeedsResource.cs); 15 is ~5x faster.
+# Tightened from 7 (10x) after the first playtest produced runaway income.
 MINE:
 	SeedsResource:
-		Interval: 7
+		Interval: 15
 
 GMINE:
 	SeedsResource:
-		Interval: 7
+		Interval: 15

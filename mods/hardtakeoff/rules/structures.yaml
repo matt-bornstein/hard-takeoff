@@ -31,6 +31,11 @@ APWR:
 		Amount: 300
 
 FACT:
+	# Widen the buildable area around the construction yard from stock 16c0
+	# to 24c0 (~2x area). Hard Takeoff endgame builds 10+ Data Centers and an
+	# RSI Nexus alongside a normal base; the stock radius runs out fast.
+	BaseProvider:
+		Range: 24c0
 	ProvidesPrerequisite@openai-england:
 		Factions: allies
 		Prerequisite: structures.england
@@ -137,11 +142,19 @@ RSI:
 	Tooltip:
 		Name: actor-rsi.name
 		GenericName: actor-rsi.generic-name
+	# 3x3 footprint so the ground area matches the painted base of the sprite.
+	# HitShape declared inline (3072 each side) overrides the 2x2 hitshape that
+	# ^2x2Shape would have set.
 	Building:
-		Footprint: xx xx
-		Dimensions: 2,2
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	HitShape:
+		UseTargetableCellsOffsets: true
+		Type: Rectangle
+			TopLeft: -1536, -1536
+			BottomRight: 1536, 1536
 	Selectable:
-		Bounds: 2048, 2048
+		Bounds: 3072, 3072
 	Health:
 		HP: 90000
 	Armor:
