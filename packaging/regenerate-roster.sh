@@ -9,6 +9,20 @@
 # the actual work: extracting RA sprites via OpenRA.Utility, then composing
 # the layout.
 #
+# NOTE TO AI AGENTS / FUTURE MAINTAINERS:
+# The roster is a hand-curated list embedded in packaging/build-roster.py
+# (the OPENAI and ANTHROPIC dicts near the top of the file). It does NOT
+# auto-discover new icons / units / buildings from the mod yaml.
+#
+# Before running this script, audit the mod for assets the roster doesn't
+# know about yet:
+#   - new infantry / buildings added under mods/hardtakeoff/rules/
+#   - new icons added under mods/hardtakeoff/bits/icons/
+#   - support-power renames in mods/hardtakeoff/fluent/rules.ftl
+# Any new ones must be appended to the OPENAI / ANTHROPIC dicts in
+# build-roster.py BEFORE regenerating, otherwise the roster image will be
+# stale even though the script reports success.
+#
 # Usage:
 #   ./packaging/regenerate-roster.sh                # write to default location
 #   ./packaging/regenerate-roster.sh --help         # forwarded to the Python

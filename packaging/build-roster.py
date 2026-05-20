@@ -15,6 +15,17 @@ Faction layout follows mods/hardtakeoff/rules/structures.yaml:
   OpenAI    = allies + (england/france/germany via prereq inheritance)
   Anthropic = soviet + (russia/ukraine via prereq inheritance)
 
+NOTE TO AI AGENTS / FUTURE MAINTAINERS:
+  The OPENAI and ANTHROPIC dicts below are HAND-CURATED. They do not
+  auto-discover new icons / units / buildings from the mod yaml. Before
+  regenerating the roster, audit:
+    - mods/hardtakeoff/rules/        - new infantry / buildings
+    - mods/hardtakeoff/bits/icons/   - new icon overrides (ht())
+    - mods/hardtakeoff/fluent/       - support-power renames / unit labels
+  and add corresponding rows here (ht() for our custom PNGs, ra() for
+  stock RA icons). Otherwise the regen will succeed but produce a stale
+  image.
+
 Requirements:
   - Python 3.9+ with Pillow installed
   - The OpenRA engine fetched (run `make` once at the repo root)
@@ -80,7 +91,8 @@ OPENAI: dict[str, list[tuple[str, str, str]]] = {
         ra("fixicon",  "Service Depot"),
         ra("hpadicon", "Helipad"),
         ra("syrdicon", "Naval Yard"),
-        ra("atekicon", "OpenAI Tech Center"),
+        ht("atek",     "Data Center"),
+        ht("rsi",      "RSI Nexus"),
     ],
     "Defenses & Superweapons": [
         ra("sbagicon", "Sandbag Wall"),
@@ -100,6 +112,7 @@ OPENAI: dict[str, list[tuple[str, str, str]]] = {
         ht("karpathy",           "Karpathy"),
         ht("alignment",          "Alignment"),
         ht("sre",                "SRE"),
+        ht("agi",                "AGI"),
     ],
     "Vehicles": [
         ra("mcvicon",  "MCV"),
@@ -127,7 +140,7 @@ OPENAI: dict[str, list[tuple[str, str, str]]] = {
         ra("caicon",  "Cruiser"),
     ],
     "Support Powers": [
-        ra("gpssicon", "AGI (Atom Bomb)"),
+        ra("gpssicon", "GPS Satellite"),
         ra("camicon",  "Spy Plane"),
         ra("pinficon", "Paratroopers"),
     ],
@@ -147,7 +160,8 @@ ANTHROPIC: dict[str, list[tuple[str, str, str]]] = {
         ra("fixicon",  "Service Depot"),
         ra("afldicon", "Airfield"),
         ra("spenicon", "Sub Pen"),
-        ra("stekicon", "Anthropic Tech Center"),
+        ht("stek",     "Data Center"),
+        ht("rsi",      "RSI Nexus"),
     ],
     "Defenses & Superweapons": [
         ra("fencicon",  "Wire Fence"),
@@ -155,8 +169,8 @@ ANTHROPIC: dict[str, list[tuple[str, str, str]]] = {
         ra("fturicon",  "Flame Tower"),
         ra("tslaicon",  "Tesla Coil"),
         ra("samicon",   "SAM Site"),
-        ra("ironicon",  "EA Temple"),
-        ra("msloicon2", "MEGA Data Center"),
+        ra("ironicon",  "Iron Curtain"),
+        ra("msloicon2", "Missile Silo"),
     ],
     "Infantry": [
         ht("yudkowsky",          "Yudkowsky (Dog)"),
@@ -167,6 +181,7 @@ ANTHROPIC: dict[str, list[tuple[str, str, str]]] = {
         ht("infra-engineer",     "Infra Engineer"),
         ht("distiller",          "Distiller (Thief)"),
         ht("mts",                "Member Tech Staff"),
+        ht("agi",                "AGI"),
     ],
     "Vehicles": [
         ra("mcvicon",  "MCV"),
@@ -192,7 +207,7 @@ ANTHROPIC: dict[str, list[tuple[str, str, str]]] = {
         ra("msubicon", "Missile Submarine"),
     ],
     "Support Powers": [
-        ra("infxicon", "Smugness (EA Temple)"),
+        ra("infxicon", "Invulnerability"),
         ra("pbmbicon", "Parabombs"),
         ra("sonricon", "Sonar Pulse"),
     ],
