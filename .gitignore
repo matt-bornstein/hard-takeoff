@@ -52,3 +52,8 @@ build/
 
 # IntelliJ files
 .idea
+
+# Roster generator caches (extracted RA sprites, regeneratable on demand
+# via packaging/regenerate-roster.sh or regenerate-audit-roster.sh)
+.roster-cache/
+.venv-roster/
