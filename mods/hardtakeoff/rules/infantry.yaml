@@ -6,32 +6,46 @@ E3R1:
 	Tooltip:
 		Name: actor-e3r1-name
 
-# Karpathy (stock E7): mid-gated at 5 functional Data Centers so the elite
-# commando comes online roughly half-way through the AGI track, not from a
-# single Data Center. Stock prereqs were `~tent, atek, ~techlevel.high`;
-# we keep the barracks + tech-level filter and swap the single ATEK
-# requirement for the player-level `datacenter-count-mid` token granted
-# by GrantPrerequisiteOnActorCount@DATACENTER_MID in world.yaml.
-# Also provides the `karpathy` prerequisite while alive so AGI training
-# requires a living Karpathy.
+# Karpathy (stock E7) and Distiller (stock THF) are each faction's special
+# commando-tier infantry. Both are mid-gated at 5 functional Data Centers
+# and both provide the player-wide `commando-alive` prerequisite while
+# alive, which AGI training requires (see below). This keeps the AGI track
+# symmetric across OpenAI and Anthropic - whichever faction you play,
+# you train your faction's special infantry before you can train AGI.
+#
+# Karpathy: stock prereqs were `~tent, atek, ~techlevel.high`; we keep the
+# Allied-barracks + tech-level filter and swap the single ATEK requirement
+# for the `datacenter-count-mid` token granted by
+# GrantPrerequisiteOnActorCount@DATACENTER_MID in world.yaml.
 E7:
 	Buildable:
 		Prerequisites: ~tent, datacenter-count-mid, ~techlevel.high
-	ProvidesPrerequisite@karpathy-alive:
-		Prerequisite: karpathy
+	ProvidesPrerequisite@commando-alive:
+		Prerequisite: commando-alive
+
+# Distiller: stock prereqs were `~barr, dome, ~techlevel.medium`; we swap
+# `dome` for `datacenter-count-mid` so Distiller unlocks at the same
+# 5-Data-Center mid-game threshold as Karpathy, and keep the Anthropic
+# barracks + tech-level filter. Also provides `commando-alive`.
+THF:
+	Buildable:
+		Prerequisites: ~barr, datacenter-count-mid, ~techlevel.medium
+	ProvidesPrerequisite@commando-alive:
+		Prerequisite: commando-alive
 
 # AGI: unarmed infantry whose mere existence collapses cost and build time
 # for its owning player to zero. Trained from any Barracks once an RSI Nexus,
-# 10 functional Data Centers, a living Karpathy, and net-positive power are
-# all in place. Karpathy dying does not kill an already-alive AGI; it only
-# prevents training a new one.
+# 10 functional Data Centers, a living commando (Karpathy for OpenAI,
+# Distiller for Anthropic), and net-positive power are all in place. The
+# commando dying does not kill an already-alive AGI; it only prevents
+# training a new one.
 AGI:
 	Inherits: ^Soldier
 	Buildable:
 		Queue: Infantry
 		BuildAtProductionType: Soldier
 		BuildPaletteOrder: 200
-		Prerequisites: ~barracks, rsi, datacenter-count, karpathy, agi-power-positive
+		Prerequisites: ~barracks, rsi, datacenter-count, commando-alive, agi-power-positive
 		BuildLimit: 1
 		Description: actor-agi.description
 	Valued:
