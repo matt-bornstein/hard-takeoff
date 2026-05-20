@@ -61,3 +61,18 @@ rsi-anthropic:
 		Length: *
 	icon:
 		Filename: hardtakeoff|bits/icons/rsi.png
+
+# Repoint ATEK and STEK production-sidebar icons at our repainted PNGs so the
+# bottom band reads DATA CENTER instead of TECH CENTER. The icons were
+# extracted from the stock atekicon.shp / stekicon.shp via `--png`, had their
+# bottom 9 rows blacked out, and the new label was rendered with the same
+# 5x7 pixel font used for AGI / RSI NEXUS / Karpathy. All other atek / stek
+# sequences (idle, make, bib, active, etc.) still resolve via the stock RA
+# sequences.yaml since we don't redefine them here.
+atek:
+	icon:
+		Filename: hardtakeoff|bits/icons/atek.png
+
+stek:
+	icon:
+		Filename: hardtakeoff|bits/icons/stek.png
