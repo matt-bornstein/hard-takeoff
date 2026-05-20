@@ -27,13 +27,14 @@
 		RandomFactionMembers: soviet
 
 ^BasePlayer:
-	# ~5x stock ore / gem economy. Tightened from 10x after the first playtest
-	# (combined with 5x faster regen in misc.yaml, this still gives a roughly
-	# 25x income vs stock RA, which feels about right for the AGI track cost).
+	# ~2x stock ore / gem economy. Tightened again from 5x after the second
+	# playtest (combined with 2x faster regen in misc.yaml, gives a roughly
+	# 4x income vs stock RA - still meaningfully richer than stock to support
+	# the AGI track cost, but no longer trivializes the early/mid game).
 	PlayerResources:
 		ResourceValues:
-			Ore: 125
-			Gems: 250
+			Ore: 50
+			Gems: 100
 
 # Singularity-specific player traits live on Player (not ^BasePlayer) so they
 # stay off EditorPlayer, which has no PowerManager / production queues.
