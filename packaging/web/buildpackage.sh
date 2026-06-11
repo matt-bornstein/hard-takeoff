@@ -2,8 +2,6 @@
 
 set -e
 
-command -v dotnet >/dev/null 2>&1 || { echo >&2 "The web build requires dotnet."; exit 1; }
-
 if command -v python3 >/dev/null 2>&1; then
 	PYTHON="python3"
 else
@@ -185,6 +183,8 @@ if [ ! -d "${WEB_ENGINE_DIRECTORY}" ]; then
 	echo "to a WASM-capable OpenRA engine before running this script."
 	exit 1
 fi
+
+command -v dotnet >/dev/null 2>&1 || { echo >&2 "The web build requires dotnet."; exit 1; }
 
 WEB_ENGINE_ABS=$(resolve_path "${WEB_ENGINE_DIRECTORY}")
 WEB_OUTPUT_ABS=$(resolve_path "${WEB_OUTPUT_DIRECTORY}")
