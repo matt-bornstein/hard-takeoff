@@ -82,6 +82,29 @@ Launch in a window:
 ./launch-game.sh Graphics.Mode=Windowed
 ```
 
+### Running in the browser
+
+`launch-browser.sh` runs the game inside a virtual X display (Xvfb,
+software-rendered via Mesa llvmpipe — no GPU needed) and streams it to any
+modern browser as an interactive HTML5 canvas using x11vnc + noVNC:
+
+```sh
+sudo apt-get install xvfb x11vnc novnc websockify   # one-time setup (Debian/Ubuntu)
+make                                                # build engine + mod first
+./launch-browser.sh
+```
+
+Then open <http://localhost:8080/vnc.html?autoconnect=true&resize=scale>.
+Mouse and keyboard input work as normal; closing the game tears the whole
+stack down. If the Red Alert freeware assets are missing the script
+pre-downloads them (falling back to the in-game content installer).
+
+Useful overrides: `WEB_PORT` (default 8080), `RESOLUTION` (default
+1280x800), plus any extra OpenRA launch arguments passed through, e.g.
+`RESOLUTION=1920x1080 ./launch-browser.sh`. On a remote machine, forward
+the port first: `ssh -L 8080:localhost:8080 <host>`. Audio is not carried
+over VNC, so the game runs with a null audio device.
+
 ### macOS lua workaround
 
 `make` automatically copies the arch-correct `lua51.dylib` from
