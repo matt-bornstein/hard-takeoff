@@ -9,6 +9,9 @@
 # to compile using system libraries for native dependencies, run:
 #   make [RUNTIME=net6] TARGETPLATFORM=unix-generic
 #
+# to create a browser/WebAssembly bundle using a WASM-capable engine, run:
+#   make web
+#
 # to remove the files created by compiling, run:
 #   make clean
 #
@@ -29,7 +32,7 @@
 #   make check-sdk-scripts
 #   make check-packaging-scripts
 
-.PHONY: check-sdk-scripts check-packaging-scripts check-variables engine all clean version check-scripts check test
+.PHONY: check-sdk-scripts check-packaging-scripts check-variables engine all web clean version check-scripts check test
 .DEFAULT_GOAL := all
 
 PYTHON = $(shell command -v python3 2> /dev/null)
@@ -82,7 +85,7 @@ endif
 
 check-sdk-scripts:
 	@awk '/\r$$/ { exit(1); }' mod.config || (printf "Invalid mod.config format: file must be saved using unix-style (CR, not CRLF) line endings.\n"; exit 1)
-	@if [ ! -x "fetch-engine.sh" ] || [ ! -x "launch-dedicated.sh" ] || [ ! -x "launch-game.sh" ] || [ ! -x "utility.sh" ]; then \
+	@if [ ! -x "fetch-engine.sh" ] || [ ! -x "launch-dedicated.sh" ] || [ ! -x "launch-game.sh" ] || [ ! -x "launch-web.sh" ] || [ ! -x "utility.sh" ]; then \
 		echo "Required SDK scripts are not executable:"; \
 		if [ ! -x "fetch-engine.sh" ]; then \
 			echo "   fetch-engine.sh"; \
@@ -92,6 +95,9 @@ check-sdk-scripts:
 		fi; \
 		if [ ! -x "launch-game.sh" ]; then \
 			echo "   launch-game.sh"; \
+		fi; \
+		if [ ! -x "launch-web.sh" ]; then \
+			echo "   launch-web.sh"; \
 		fi; \
 		if [ ! -x "utility.sh" ]; then \
 			echo "   utility.sh"; \
@@ -104,7 +110,7 @@ check-sdk-scripts:
 	fi
 
 check-packaging-scripts:
-	@if [ ! -x "packaging/package-all.sh" ] || [ ! -x "packaging/linux/buildpackage.sh" ] || [ ! -x "packaging/macos/buildpackage.sh" ] || [ ! -x "packaging/windows/buildpackage.sh" ]; then \
+	@if [ ! -x "packaging/package-all.sh" ] || [ ! -x "packaging/linux/buildpackage.sh" ] || [ ! -x "packaging/macos/buildpackage.sh" ] || [ ! -x "packaging/web/buildpackage.sh" ] || [ ! -x "packaging/windows/buildpackage.sh" ]; then \
 		echo "Required SDK scripts are not executable:"; \
 		if [ ! -x "packaging/package-all.sh" ]; then \
 			echo "   packaging/package-all.sh"; \
@@ -114,6 +120,9 @@ check-packaging-scripts:
 		fi; \
 		if [ ! -x "packaging/macos/buildpackage.sh" ]; then \
 			echo "   packaging/macos/buildpackage.sh"; \
+		fi; \
+		if [ ! -x "packaging/web/buildpackage.sh" ]; then \
+			echo "   packaging/web/buildpackage.sh"; \
 		fi; \
 		if [ ! -x "packaging/windows/buildpackage.sh" ]; then \
 			echo "   packaging/windows/buildpackage.sh"; \
@@ -160,6 +169,9 @@ endif
 ifneq ($(filter osx-%,$(TARGETPLATFORM)),)
 	@cp -f $(ENGINE_DIRECTORY)/bin/$(TARGETPLATFORM)/lua51.dylib $(ENGINE_DIRECTORY)/bin/liblua51.dylib
 endif
+
+web: check-variables check-sdk-scripts check-packaging-scripts
+	@./packaging/web/buildpackage.sh
 
 clean: engine
 ifneq ("$(MOD_SOLUTION_FILES)","")

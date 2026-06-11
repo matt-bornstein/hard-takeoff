@@ -78,6 +78,10 @@ namespace OpenRA.Mods.Example.HardTakeoff
 
 		void PlayIntro()
 		{
+#if BROWSER
+			Console.WriteLine("Skipping Hard Takeoff desktop intro in browser build.");
+			return;
+#else
 			if (Environment.GetEnvironmentVariable("HARDTAKEOFF_SKIP_INTRO") == "1")
 				return;
 
@@ -132,6 +136,7 @@ namespace OpenRA.Mods.Example.HardTakeoff
 				NativeIntro.Stop();
 				sheet?.Dispose();
 			}
+#endif
 		}
 
 		// The intro mp4 lives at different on-disk locations depending on how the mod is launched:

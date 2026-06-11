@@ -82,6 +82,21 @@ Launch in a window:
 ./launch-game.sh Graphics.Mode=Windowed
 ```
 
+### Browser / WebAssembly
+
+The repo includes a web packaging path for real browser/WebAssembly builds:
+
+```sh
+make web
+./launch-web.sh
+```
+
+This requires a browser-capable OpenRA engine checkout or archive configured
+through `WEB_ENGINE_DIRECTORY` or `WEB_ENGINE_SOURCE` in `user.config`. The
+desktop engine pinned by `ENGINE_VERSION` does not include the browser runtime
+pieces. See [`web/README.md`](web/README.md) for the expected engine interface,
+content-bundling notes, and local static hosting workflow.
+
 ### macOS lua workaround
 
 `make` automatically copies the arch-correct `lua51.dylib` from
