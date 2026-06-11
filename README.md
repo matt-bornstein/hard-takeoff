@@ -88,20 +88,22 @@ Launch in a browser (Linux):
 ./launch-browser-game.sh
 ```
 
-This starts Hard Takeoff on a virtual X display, bridges that display through
-x11vnc + websockify, and serves the noVNC browser client at:
+This installs the Red Alert Quick Install content into `Support/browser` if it
+is missing, starts Hard Takeoff on a virtual X display, bridges that display
+through x11vnc + websockify, and serves the noVNC browser client at:
 
 ```text
 http://localhost:6080/vnc.html?autoconnect=1&resize=remote
 ```
 
 The browser launcher expects the normal build requirements plus `Xvfb`,
-`x11vnc`, `websockify`, and a noVNC checkout or packaged install. If noVNC is
-not installed in a common system location, point `NOVNC_WEB` at the directory
-that contains `vnc.html`. Useful overrides:
+`openbox`, `x11vnc`, `websockify`, and a noVNC checkout or packaged install.
+If noVNC is not installed in a common system location, point `NOVNC_WEB` at the
+directory that contains `vnc.html`. Useful overrides:
 
 ```sh
 WEB_PORT=8080 GEOMETRY=1600x900x24 ./launch-browser-game.sh
+AUTO_INSTALL_RA_CONTENT=0 ./launch-browser-game.sh # show OpenRA's installer UI
 ```
 
 ### macOS lua workaround
