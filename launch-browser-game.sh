@@ -24,6 +24,18 @@ require_command() {
 	command -v "$1" >/dev/null 2>&1 || { echo >&2 "Missing required command: $1"; exit 1; }
 }
 
+ensure_dotnet_path() {
+	if command -v dotnet >/dev/null 2>&1; then
+		return 0
+	fi
+
+	if [ -x "${HOME}/.dotnet/dotnet" ]; then
+		export DOTNET_ROOT="${HOME}/.dotnet"
+		export PATH="${DOTNET_ROOT}:${PATH}"
+		return 0
+	fi
+}
+
 find_novnc() {
 	for candidate in \
 		"${NOVNC_WEB:-}" \
@@ -78,6 +90,7 @@ trap cleanup EXIT INT TERM
 require_command Xvfb
 require_command x11vnc
 require_command websockify
+ensure_dotnet_path
 NOVNC_WEB=$(find_novnc)
 
 cd "${ROOT}"
