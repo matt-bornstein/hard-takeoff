@@ -2,7 +2,10 @@
 
 import json
 import os
+import base64
+import hashlib
 import shutil
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -55,104 +58,86 @@ def copy_tree(src, dst):
 	shutil.copytree(src, dst)
 
 
-def remove_yaml_block(text, key):
-	lines = text.splitlines()
-	out = []
-	i = 0
-	while i < len(lines):
-		line = lines[i]
-		if line.startswith("\t" + key):
-			i += 1
-			while i < len(lines):
-				next_line = lines[i]
-				if next_line.startswith("\t\t") or next_line == "":
-					i += 1
-					continue
-				break
-			continue
-
-		out.append(line)
-		i += 1
-
-	return "\n".join(out) + "\n"
-
-
-def remove_player_trait_block(text, key):
-	lines = text.splitlines()
-	out = []
-	i = 0
-	while i < len(lines):
-		line = lines[i]
-		if line.startswith("\t" + key):
-			i += 1
-			while i < len(lines):
-				next_line = lines[i]
-				if next_line.startswith("\t\t") or next_line == "":
-					i += 1
-					continue
-				break
-			continue
-
-		out.append(line)
-		i += 1
-
-	return "\n".join(out) + "\n"
-
-
-def transform_hardtakeoff_for_web(mod_dir):
-	"""Keep the browser build loadable without the desktop-only custom DLL.
-
-	The public OpenRA.Web runtime already contains OpenRA.Game/Common/Cnc, but
-	does not include this SDK's OpenRA.Mods.Example assembly. Until that runtime
-	is built from source with our assembly in its boot manifest, the web bundle
-	uses the presentation/reskin layer and disables the custom AGI notification
-	and prerequisite traits that would otherwise fail manifest loading.
-	"""
-
-	mod_yaml = mod_dir / "mod.yaml"
-	text = mod_yaml.read_text()
-	text = text.replace(
-		"Assemblies: OpenRA.Mods.Common.dll, OpenRA.Mods.Cnc.dll, OpenRA.Mods.Example.dll",
-		"Assemblies: OpenRA.Mods.Common.dll, OpenRA.Mods.Cnc.dll")
-	text = text.replace("LoadScreen: HardTakeoffLoadScreen", "LoadScreen: LogoStripeLoadScreen")
-	if "\tText:" not in text[text.find("LoadScreen: LogoStripeLoadScreen"):text.find("ServerTraits:")]:
-		text = text.replace(
-			"\tImage3x: hardtakeoff|bits/ui/loadscreen-3x.png\n",
-			"\tImage3x: hardtakeoff|bits/ui/loadscreen-3x.png\n\tText: Loading Hard Takeoff..., Training AGI..., Counting Data Centers...\n")
-	mod_yaml.write_text(text)
-
-	world = mod_dir / "rules" / "world.yaml"
-	text = world.read_text()
-	for key in (
-		"GrantPrerequisiteOnActorCount@DATACENTER_GATE:",
-		"GrantPrerequisiteOnActorCount@DATACENTER_MID:",
-		"GrantPrerequisiteOnPositivePower@AGI_POWER:",
-		"PlaysGlobalSpeechOnProductionStarted@AGI_TRAINING:",
-	):
-		text = remove_player_trait_block(text, key)
-	world.write_text(text)
-
-	structures = mod_dir / "rules" / "structures.yaml"
-	text = structures.read_text()
-	text = text.replace("Prerequisites: datacenter-count, ~techlevel.high", "Prerequisites: techcenter, ~techlevel.high")
-	text = remove_yaml_block(text, "PlaysGlobalSpeechOnAddedToWorld:")
-	structures.write_text(text)
-
-	infantry = mod_dir / "rules" / "infantry.yaml"
-	text = infantry.read_text()
-	text = text.replace("Prerequisites: ~tent, datacenter-count-mid, ~techlevel.high", "Prerequisites: ~tent, techcenter, ~techlevel.high")
-	text = text.replace("Prerequisites: ~barr, datacenter-count-mid, ~techlevel.medium", "Prerequisites: ~barr, techcenter, ~techlevel.medium")
-	text = text.replace("Prerequisites: ~barracks, rsi, datacenter-count, commando-alive, agi-power-positive", "Prerequisites: ~barracks, rsi, commando-alive")
-	text = remove_yaml_block(text, "PlaysGlobalSpeechOnAddedToWorld:")
-	infantry.write_text(text)
-
-	intro = mod_dir / "bits" / "ui" / "hard-takeoff.mp4"
-	if intro.exists():
-		intro.unlink()
-
+def trim_non_runtime_assets(mod_dir):
 	source_ui = mod_dir / "source-ui"
 	if source_ui.exists():
 		shutil.rmtree(source_ui)
+
+
+def sha256_resource(data):
+	digest = hashlib.sha256(data).digest()
+	return "sha256-" + base64.b64encode(digest).decode("ascii")
+
+
+def run(args, cwd=None):
+	log("+ " + " ".join(str(arg) for arg in args))
+	subprocess.run([str(arg) for arg in args], cwd=cwd, check=True)
+
+
+def build_custom_mod_webcil(sdk_root, output_dir):
+	"""Build OpenRA.Mods.Example and convert it to the WebCIL .wasm format."""
+	run([sdk_root / "fetch-engine.sh"], cwd=sdk_root)
+	run([
+		"dotnet",
+		"build",
+		sdk_root / "OpenRA.Mods.Example" / "OpenRA.Mods.Example.csproj",
+		"-c",
+		"Release",
+		"-p:TargetPlatform=linux-x64",
+		"-p:DefineConstants=BROWSER%3BWEBASSEMBLY",
+	], cwd=sdk_root)
+
+	temp_root = output_dir / ".tmp-webcil"
+	if temp_root.exists():
+		shutil.rmtree(temp_root)
+	temp_root.mkdir(parents=True)
+
+	run(["dotnet", "new", "blazorwasm", "-n", "HardTakeoffWebcil", "-o", temp_root / "HardTakeoffWebcil"], cwd=sdk_root)
+	csproj = temp_root / "HardTakeoffWebcil" / "HardTakeoffWebcil.csproj"
+	text = csproj.read_text()
+	text = text.replace("</Project>", f"""	<ItemGroup>
+		<Reference Include=\"OpenRA.Mods.Example\">
+			<HintPath>{sdk_root / "engine" / "bin" / "OpenRA.Mods.Example.dll"}</HintPath>
+		</Reference>
+	</ItemGroup>
+</Project>
+""")
+	csproj.write_text(text)
+	run([
+		"dotnet",
+		"publish",
+		csproj,
+		"-c",
+		"Release",
+		"-p:WasmEnableWebcil=true",
+		"-p:WasmEnableCompression=false",
+	], cwd=sdk_root)
+
+	published_framework = temp_root / "HardTakeoffWebcil" / "bin" / "Release" / "net8.0" / "publish" / "wwwroot" / "_framework"
+	wasm = published_framework / "OpenRA.Mods.Example.wasm"
+	pdb = published_framework / "OpenRA.Mods.Example.pdb"
+	if not wasm.exists():
+		raise RuntimeError("Blazor publish did not emit OpenRA.Mods.Example.wasm")
+
+	wasm_bytes = wasm.read_bytes()
+	write_bytes(output_dir / "_framework" / "OpenRA.Mods.Example.wasm", wasm_bytes)
+	write_bytes(output_dir / "assets" / "_framework" / "OpenRA.Mods.Example.wasm", wasm_bytes)
+	pdb_bytes = None
+	if pdb.exists():
+		pdb_bytes = pdb.read_bytes()
+		write_bytes(output_dir / "_framework" / "OpenRA.Mods.Example.pdb", pdb_bytes)
+		write_bytes(output_dir / "assets" / "_framework" / "OpenRA.Mods.Example.pdb", pdb_bytes)
+
+	boot_path = output_dir / "assets" / "_framework" / "blazor.boot.json"
+	boot = json.loads(boot_path.read_text())
+	boot["resources"].setdefault("assembly", {})["OpenRA.Mods.Example.wasm"] = sha256_resource(wasm_bytes)
+	if pdb_bytes is not None:
+		boot["resources"].setdefault("pdb", {})["OpenRA.Mods.Example.pdb"] = sha256_resource(pdb_bytes)
+
+	boot_text = json.dumps(boot, indent=2) + "\n"
+	write_text(output_dir / "_framework" / "blazor.boot.json", boot_text)
+	write_text(output_dir / "assets" / "_framework" / "blazor.boot.json", boot_text)
+	shutil.rmtree(temp_root)
 
 
 def iter_files(root):
@@ -234,10 +219,12 @@ def mirror_openra_web_runtime(sdk_root, output_dir, base_url, mod_id):
 		write_bytes(output_dir / path, data)
 		write_bytes(output_dir / "assets" / "_framework" / name, data)
 
+	build_custom_mod_webcil(sdk_root, output_dir)
+
 	# Overlay Hard Takeoff into the existing RA/common mods bundle.
 	tmp_mod_root = output_dir / ".tmp-hardtakeoff"
 	copy_tree(sdk_root / "mods" / mod_id, tmp_mod_root / mod_id)
-	transform_hardtakeoff_for_web(tmp_mod_root / mod_id)
+	trim_non_runtime_assets(tmp_mod_root / mod_id)
 
 	bundle_index = json.loads((output_dir / "asset-bundles.json").read_text())
 	mods_bundle = next(bundle for bundle in bundle_index["bundles"] if bundle["name"] == "mods")

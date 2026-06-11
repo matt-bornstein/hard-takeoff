@@ -102,14 +102,11 @@ The directory contents are copied into `build/web/Content`.
 
 ## Browser-specific behavior
 
-The native desktop intro player is skipped in browser builds. The packaged mod
-data omits `mods/hardtakeoff/bits/ui/hard-takeoff.mp4` to avoid shipping the
-desktop-only video by default.
-
-The public OpenRA.Web runtime does not include this SDK's
-`OpenRA.Mods.Example` assembly. For the default browser bundle only, the
-packager transforms `mods/hardtakeoff` to remove traits implemented by that
-assembly:
+The public OpenRA.Web runtime does not ship this SDK's
+`OpenRA.Mods.Example` assembly, so the packager builds it locally and converts
+it to WebCIL (`OpenRA.Mods.Example.wasm`) before adding it to
+`blazor.boot.json`. This keeps the browser bundle on the same mod data as the
+desktop build, including:
 
 - `GrantPrerequisiteOnActorCount`
 - `GrantPrerequisiteOnPositivePower`
@@ -117,9 +114,9 @@ assembly:
 - `PlaysGlobalSpeechOnProductionStarted`
 - `HardTakeoffLoadScreen`
 
-The browser overlay keeps the reskin playable and maps the AGI path to
-Tech Center -> RSI Nexus -> living commando. The full desktop AGI count/power
-gates remain unchanged in the source mod and desktop builds.
+The desktop native intro bridge cannot run in WebAssembly, so
+`HardTakeoffLoadScreen` is compiled with browser constants and skips the native
+P/Invoke intro path. The MP4 asset is still bundled with the mod data.
 
 ## Smoke test
 
