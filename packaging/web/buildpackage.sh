@@ -36,8 +36,18 @@ fi
 WEB_ENGINE_DIRECTORY="${WEB_ENGINE_DIRECTORY:-./engine-web}"
 WEB_TARGETPLATFORM="${WEB_TARGETPLATFORM:-browser-wasm}"
 WEB_OUTPUT_DIRECTORY="${WEB_OUTPUT_DIRECTORY:-./build/web}"
+WEB_RUNTIME_SOURCE="${WEB_RUNTIME_SOURCE:-rosebud-openra}"
 
 require_variables "MOD_ID" "WEB_ENGINE_DIRECTORY" "WEB_TARGETPLATFORM" "WEB_OUTPUT_DIRECTORY"
+
+if [ "${WEB_RUNTIME_SOURCE}" != "custom-engine" ]; then
+	SDK_ROOT="${TEMPLATE_ROOT}" \
+	MOD_ID="${MOD_ID}" \
+	WEB_OUTPUT_DIRECTORY="${WEB_OUTPUT_DIRECTORY}" \
+	WEB_OPENRA_WEB_BASE_URL="${WEB_OPENRA_WEB_BASE_URL:-}" \
+		"${PYTHON}" "${TEMPLATE_ROOT}/packaging/web/buildpackage.py"
+	exit $?
+fi
 
 resolve_path() {
 	${PYTHON} -c "import os, sys; print(os.path.realpath(sys.argv[1]))" "$1"

@@ -91,11 +91,12 @@ make web
 ./launch-web.sh
 ```
 
-This requires a browser-capable OpenRA engine checkout or archive configured
-through `WEB_ENGINE_DIRECTORY` or `WEB_ENGINE_SOURCE` in `user.config`. The
-desktop engine pinned by `ENGINE_VERSION` does not include the browser runtime
-pieces. See [`web/README.md`](web/README.md) for the expected engine interface,
-content-bundling notes, and local static hosting workflow.
+The default web build mirrors the public OpenRA.Web runtime and overlays the
+Hard Takeoff mod into its static browser bundle. The desktop engine pinned by
+`ENGINE_VERSION` does not include the browser runtime pieces, but custom browser
+engine exports can still be configured through `WEB_RUNTIME_SOURCE=custom-engine`.
+See [`web/README.md`](web/README.md) for browser-specific behavior, content
+notes, and local smoke testing.
 
 ### macOS lua workaround
 
