@@ -12,6 +12,7 @@
 # The application bundle and disk image will be notarized if the following environment variables are defined:
 #   MACOS_DEVELOPER_USERNAME: Email address for the developer account
 #   MACOS_DEVELOPER_PASSWORD: App-specific password for the developer account
+#   MACOS_DEVELOPER_TEAM_ID: The 10-character Team ID for the developer account
 #
 set -o errexit -o pipefail || exit $?
 
@@ -110,6 +111,42 @@ rm -rf "${BUILTDIR}" "build.dmg" "build-notarization.dmg"
 
 modify_plist() {
 	sed "s|$1|$2|g" "$3" > "$3.tmp" && mv "$3.tmp" "$3"
+}
+
+notarization_team_id() {
+	if [ -n "${MACOS_DEVELOPER_TEAM_ID}" ]; then
+		printf "%s" "${MACOS_DEVELOPER_TEAM_ID}"
+	elif [[ "${MACOS_DEVELOPER_IDENTITY}" =~ \(([A-Z0-9]{10})\)$ ]]; then
+		printf "%s" "${BASH_REMATCH[1]}"
+	else
+		printf "%s" "${MACOS_DEVELOPER_IDENTITY}"
+	fi
+}
+
+submit_for_notarization() {
+	local artifact="$1"
+	local attempt
+	local team_id
+
+	team_id=$(notarization_team_id)
+	if [[ ! "${team_id}" =~ ^[A-Z0-9]{10}$ ]]; then
+		echo >&2 "Notarization requires MACOS_DEVELOPER_TEAM_ID to be the bare 10-character Apple Developer Team ID."
+		echo >&2 "Current value resolved to '${team_id}'."
+		return 1
+	fi
+
+	for attempt in 1 2 3; do
+		if xcrun notarytool submit "${artifact}" --wait --apple-id "${MACOS_DEVELOPER_USERNAME}" --password "${MACOS_DEVELOPER_PASSWORD}" --team-id "${team_id}"; then
+			return 0
+		fi
+
+		if [ "${attempt}" -eq 3 ]; then
+			return 1
+		fi
+
+		echo "Notarization submission failed; retrying in 30 seconds (${attempt}/3)"
+		sleep 30
+	done
 }
 
 LAUNCHER_DIR="${BUILTDIR}/${PACKAGING_OSX_APP_NAME}"
@@ -301,7 +338,7 @@ if [ -n "${MACOS_DEVELOPER_USERNAME}" ] && [ -n "${MACOS_DEVELOPER_PASSWORD}" ] 
 	# Create a temporary read-only dmg for submission (notarization service rejects read/write images)
 	hdiutil convert "build.dmg" -format ULFO -ov -o "build-notarization.dmg"
 
-	xcrun notarytool submit "build-notarization.dmg" --wait --apple-id "${MACOS_DEVELOPER_USERNAME}" --password "${MACOS_DEVELOPER_PASSWORD}" --team-id "${MACOS_DEVELOPER_IDENTITY}"
+	submit_for_notarization "build-notarization.dmg"
 
 	rm "build-notarization.dmg"
 
@@ -328,7 +365,7 @@ fi
 
 if [ -n "${MACOS_DEVELOPER_USERNAME}" ] && [ -n "${MACOS_DEVELOPER_PASSWORD}" ] && [ -n "${MACOS_DEVELOPER_IDENTITY}" ]; then
 	echo "Submitting disk image for notarization"
-	xcrun notarytool submit "${DMG_OUTPUT}" --wait --apple-id "${MACOS_DEVELOPER_USERNAME}" --password "${MACOS_DEVELOPER_PASSWORD}" --team-id "${MACOS_DEVELOPER_IDENTITY}"
+	submit_for_notarization "${DMG_OUTPUT}"
 
 	echo "Stapling disk image ticket"
 	xcrun stapler staple "${DMG_OUTPUT}"
