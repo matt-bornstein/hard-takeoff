@@ -248,3 +248,16 @@ actor-agi =
     While alive, all production for the owning player
     is free and instant.
     Unarmed.
+
+## Production prerequisite labels
+prerequisite-datacenter-count =
+    .name = 10 Data Centers
+
+prerequisite-datacenter-count-mid =
+    .name = 5 Data Centers
+
+prerequisite-commando-alive =
+    .name = Karpathy or Distiller alive
+
+prerequisite-agi-power-positive =
+    .name = positive power

@@ -15,9 +15,11 @@ namespace OpenRA.Mods.Example.HardTakeoff
 	{
 		[FluentReference]
 		const string Loading = "loadscreen-loading";
+		const int LogoSize = 256;
+		const int StripeX = 256;
+		const int StripeWidth = 512;
 
-		Rectangle stripeRect;
-		float2 logoPos;
+		float2 stripePos, stripeSize, logoPos;
 		Sprite stripe, logo;
 
 		Sheet lastSheet;
@@ -40,19 +42,20 @@ namespace OpenRA.Mods.Example.HardTakeoff
 			{
 				lastSheet = s;
 				lastDensity = density;
-				logo = CreateSprite(s, density, new Rectangle(0, 0, 256, 256));
-				stripe = CreateSprite(s, density, new Rectangle(258, 0, 253, 256));
+				logo = CreateSprite(s, density, new Rectangle(0, 0, LogoSize, LogoSize));
+				stripe = CreateSprite(s, density, new Rectangle(StripeX, 0, StripeWidth, LogoSize));
 			}
 
 			if (r.Resolution != lastResolution)
 			{
 				lastResolution = r.Resolution;
-				stripeRect = new Rectangle(0, lastResolution.Height / 2 - 128, lastResolution.Width, 256);
-				logoPos = new float2(lastResolution.Width / 2 - 128, lastResolution.Height / 2 - 128);
+				stripePos = new float2(0, lastResolution.Height / 2 - LogoSize / 2);
+				stripeSize = new float2(lastResolution.Width, LogoSize);
+				logoPos = new float2(lastResolution.Width / 2 - LogoSize / 2, lastResolution.Height / 2 - LogoSize / 2);
 			}
 
 			if (stripe != null)
-				WidgetUtils.FillRectWithSprite(stripeRect, stripe);
+				WidgetUtils.DrawSprite(stripe, stripePos, stripeSize);
 
 			if (logo != null)
 				r.RgbaSpriteRenderer.DrawSprite(logo, logoPos);

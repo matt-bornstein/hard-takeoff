@@ -1,22 +1,38 @@
 # Hard Takeoff
 
-An [OpenRA](https://github.com/OpenRA/OpenRA) mod that reskins Red Alert
-into a cold war between **OpenAI** and **Anthropic**.
+An [OpenRA](https://github.com/OpenRA/OpenRA) mod that turns Red Alert into a
+cold war between **OpenAI** and **Anthropic**.
 
-The early/mid game plays exactly like Red Alert. The late game introduces a
-new track:
+## How this differs from normal Red Alert
 
-1. Build **10 functional Data Centers** (this takes a lot of power).
-2. Construct a single **RSI Nexus** (faction-tinted superstructure, -1000
-   power, gates AGI).
-3. Train one **AGI** infantry unit at any barracks. AGI is unarmed,
-   `BuildLimit: 1`, and provides a player-wide `agi-alive` prerequisite.
-4. While that AGI is alive, **every queued building / unit / wall / ship /
-   plane costs 0 credits and finishes in 1 tick** for its owner. Killing the
-   AGI reverts the player's economy to normal.
+Most Red Alert mechanics are still intact: conquest victory, maps, AI, actors,
+weapons, and baseline unit roles are preserved. Hard Takeoff changes the
+faction structure, the economy pace, and adds a late-game singularity track:
 
-Conquest victory is preserved — AGI just hands you a runaway tempo
-advantage to actually win the conquest.
+1. There are only two factions: **OpenAI** (formerly known as the Allies) and
+   **Anthropic** (fka Soviets). Country-specific tech is still granted, so
+   OpenAI gets the former Allied tech (England/France/Germany) and Anthropic
+   gets the former Soviet tech (Russia/Ukraine).
+2. **Ore and gem values are doubled**, and ore/gem mines regrow about twice as
+   fast. This is just for fun.
+3. **Data Centers replace Tech Centers** as the advanced-tech building: they
+   only require power, cost -100 power each, and can be built in multiples.
+4. At **5 functional Data Centers**, each faction can train its commando-tier
+   AGI precursor: **Karpathy** for OpenAI or **Distiller** for Anthropic. A
+   living precursor provides the `commando-alive` prerequisite. I started this before Karpathy joined Anthropic, and I'm holding out hope he's really a double agent.
+5. At **10 functional Data Centers**, the player can build an **RSI Nexus**. It costs 3000 credits,
+   draws -1000 power, is `BuildLimit: 1`, and grants the `rsi` prerequisite.
+6. With an RSI Nexus, 10 functional Data Centers, a living precursor, and
+   non-low power, the player can train one **AGI** infantry unit from any
+   barracks. AGI costs 5000 credits, is unarmed, is `BuildLimit: 1`, and
+   provides the player-wide `agi-alive` prerequisite while alive.
+7. **While AGI is alive, every queued building, wall, infantry, vehicle, ship,
+   plane, and helicopter costs 0 credits and has a 0 production-time
+   multiplier for its owner.** Killing the AGI removes `agi-alive` and returns
+   that player's production economy to normal.
+
+AGI does not create a separate victory condition. It gives you a runaway tempo
+advantage that still has to be converted into normal conquest victory.
 
 ## Where things live
 

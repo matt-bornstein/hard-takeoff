@@ -61,3 +61,29 @@ Player:
 		ActorTypes: agi
 		Notification: AgiTraining
 		TextNotification: notification-agi-training
+
+# Helper actors used only to give synthetic prerequisites human-readable
+# names in production and encyclopedia "Requires" tooltips.
+datacenter-count:
+	AlwaysVisible:
+	Interactable:
+	Tooltip:
+		Name: prerequisite-datacenter-count.name
+
+datacenter-count-mid:
+	AlwaysVisible:
+	Interactable:
+	Tooltip:
+		Name: prerequisite-datacenter-count-mid.name
+
+commando-alive:
+	AlwaysVisible:
+	Interactable:
+	Tooltip:
+		Name: prerequisite-commando-alive.name
+
+agi-power-positive:
+	AlwaysVisible:
+	Interactable:
+	Tooltip:
+		Name: prerequisite-agi-power-positive.name
