@@ -9,7 +9,7 @@
 #                                       Generate using `base64 certificate.p12 | pbcopy`
 #   MACOS_DEVELOPER_CERTIFICATE_PASSWORD: password to unlock the MACOS_DEVELOPER_CERTIFICATE_BASE64 certificate
 #
-# The applicaton bundles will be notarized if the following environment variables are defined:
+# The application bundle and disk image will be notarized if the following environment variables are defined:
 #   MACOS_DEVELOPER_USERNAME: Email address for the developer account
 #   MACOS_DEVELOPER_PASSWORD: App-specific password for the developer account
 #
@@ -66,6 +66,16 @@ fi
 . "${TEMPLATE_ROOT}/${ENGINE_DIRECTORY}/packaging/functions.sh"
 . "${TEMPLATE_ROOT}/packaging/functions.sh"
 
+IMPORTED_MACOS_DEVELOPER_CERTIFICATE=false
+
+cleanup_signing_keychain() {
+	if [ "${IMPORTED_MACOS_DEVELOPER_CERTIFICATE}" = "true" ]; then
+		security delete-keychain build.keychain
+	fi
+}
+
+trap cleanup_signing_keychain EXIT
+
 # Import code signing certificate
 if [ -n "${MACOS_DEVELOPER_CERTIFICATE_BASE64}" ] && [ -n "${MACOS_DEVELOPER_CERTIFICATE_PASSWORD}" ] && [ -n "${MACOS_DEVELOPER_IDENTITY}" ]; then
 	echo "Importing signing certificate"
@@ -76,6 +86,7 @@ if [ -n "${MACOS_DEVELOPER_CERTIFICATE_BASE64}" ] && [ -n "${MACOS_DEVELOPER_CER
 	security import build.p12 -k build.keychain -P "${MACOS_DEVELOPER_CERTIFICATE_PASSWORD}" -T /usr/bin/codesign >/dev/null 2>&1
 	security set-key-partition-list -S apple-tool:,apple: -s -k build build.keychain >/dev/null 2>&1
 	rm -fr build.p12
+	IMPORTED_MACOS_DEVELOPER_CERTIFICATE=true
 fi
 
 TAG="$1"
@@ -95,6 +106,7 @@ PACKAGING_OSX_APP_NAME="${PACKAGING_DISPLAY_NAME}.app"
 
 # Set the working dir to the location of this script
 cd "${PACKAGING_DIR}"
+rm -rf "${BUILTDIR}" "build.dmg" "build-notarization.dmg"
 
 modify_plist() {
 	sed "s|$1|$2|g" "$3" > "$3.tmp" && mv "$3.tmp" "$3"
@@ -220,6 +232,7 @@ rm -rf "${BUILTDIR}/mod.iconset"
 
 # Sign binaries with developer certificate
 if [ -n "${MACOS_DEVELOPER_IDENTITY}" ]; then
+	xattr -cr "${LAUNCHER_DIR}"
 	codesign -s "${MACOS_DEVELOPER_IDENTITY}" --timestamp --options runtime -f --entitlements "${TEMPLATE_ROOT}/${ENGINE_DIRECTORY}/packaging/macos/entitlements.plist" --deep "${LAUNCHER_DIR}"
 fi
 
@@ -282,15 +295,8 @@ sync
 hdiutil detach "${DMG_DEVICE}"
 rm -rf "${BUILTDIR}"
 
-if [ -n "${MACOS_DEVELOPER_CERTIFICATE_BASE64}" ] && [ -n "${MACOS_DEVELOPER_CERTIFICATE_PASSWORD}" ] && [ -n "${MACOS_DEVELOPER_IDENTITY}" ]; then
-	security delete-keychain build.keychain
-fi
-
 if [ -n "${MACOS_DEVELOPER_USERNAME}" ] && [ -n "${MACOS_DEVELOPER_PASSWORD}" ] && [ -n "${MACOS_DEVELOPER_IDENTITY}" ]; then
 	echo "Submitting build for notarization"
-
-	# Reset xcode search path to fix xcrun not finding altool
-	sudo xcode-select -r
 
 	# Create a temporary read-only dmg for submission (notarization service rejects read/write images)
 	hdiutil convert "build.dmg" -format ULFO -ov -o "build-notarization.dmg"
@@ -311,5 +317,19 @@ if [ -n "${MACOS_DEVELOPER_USERNAME}" ] && [ -n "${MACOS_DEVELOPER_PASSWORD}" ] 
 	hdiutil detach "${DMG_DEVICE}"
 fi
 
-hdiutil convert "build.dmg" -format ULFO -ov -o "${OUTPUTDIR}/${PACKAGING_INSTALLER_NAME}-${TAG}.dmg"
+DMG_OUTPUT="${OUTPUTDIR}/${PACKAGING_INSTALLER_NAME}-${TAG}.dmg"
+hdiutil convert "build.dmg" -format ULFO -ov -o "${DMG_OUTPUT}"
 rm "build.dmg"
+
+if [ -n "${MACOS_DEVELOPER_IDENTITY}" ]; then
+	echo "Signing disk image"
+	codesign -s "${MACOS_DEVELOPER_IDENTITY}" --timestamp -f "${DMG_OUTPUT}"
+fi
+
+if [ -n "${MACOS_DEVELOPER_USERNAME}" ] && [ -n "${MACOS_DEVELOPER_PASSWORD}" ] && [ -n "${MACOS_DEVELOPER_IDENTITY}" ]; then
+	echo "Submitting disk image for notarization"
+	xcrun notarytool submit "${DMG_OUTPUT}" --wait --apple-id "${MACOS_DEVELOPER_USERNAME}" --password "${MACOS_DEVELOPER_PASSWORD}" --team-id "${MACOS_DEVELOPER_IDENTITY}"
+
+	echo "Stapling disk image ticket"
+	xcrun stapler staple "${DMG_OUTPUT}"
+fi
