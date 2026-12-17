@@ -1,10 +1,35 @@
 using System;
+#if !BROWSER
 using System.Runtime.InteropServices;
+#endif
 
 namespace OpenRA.Mods.Example.HardTakeoff
 {
 	static class NativeIntro
 	{
+#if BROWSER
+		public static bool TryOpen(string path, out int width, out int height, out double duration)
+		{
+			width = 0;
+			height = 0;
+			duration = 0;
+			return false;
+		}
+
+		public static bool TryStartAudio()
+		{
+			return false;
+		}
+
+		public static bool TryCopyFrame(double seconds, byte[] buffer)
+		{
+			return false;
+		}
+
+		public static void Stop()
+		{
+		}
+#else
 		[DllImport("HardTakeoffIntro", EntryPoint = "ht_intro_open")]
 		static extern int Open(string path, out int width, out int height, out double duration);
 
@@ -72,5 +97,6 @@ namespace OpenRA.Mods.Example.HardTakeoff
 			}
 			catch { }
 		}
+#endif
 	}
 }

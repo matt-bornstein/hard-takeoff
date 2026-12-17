@@ -109,6 +109,22 @@ Launch in a window:
 ./launch-game.sh Graphics.Mode=Windowed
 ```
 
+### Browser / WebAssembly
+
+The repo includes a web packaging path for real browser/WebAssembly builds:
+
+```sh
+make web
+./launch-web.sh
+```
+
+The default web build mirrors the public OpenRA.Web runtime and overlays the
+Hard Takeoff mod into its static browser bundle. The desktop engine pinned by
+`ENGINE_VERSION` does not include the browser runtime pieces, but custom browser
+engine exports can still be configured through `WEB_RUNTIME_SOURCE=custom-engine`.
+See [`web/README.md`](web/README.md) for browser-specific behavior, content
+notes, and local smoke testing.
+
 ### macOS lua workaround
 
 `make` automatically copies the arch-correct `lua51.dylib` from
