@@ -3,6 +3,11 @@
 An [OpenRA](https://github.com/OpenRA/OpenRA) mod that turns Red Alert into a
 cold war between **OpenAI** and **Anthropic**.
 
+## Download
+
+Download the latest signed macOS release from the
+[GitHub Releases page](https://github.com/matt-bornstein/hard-takeoff/releases/latest).
+
 ## How this differs from normal Red Alert
 
 Most Red Alert mechanics are still intact: conquest victory, maps, AI, actors,
@@ -14,7 +19,10 @@ faction structure, the economy pace, and adds a late-game singularity track:
    OpenAI gets the former Allied tech (England/France/Germany) and Anthropic
    gets the former Soviet tech (Russia/Ukraine).
 2. **Ore and gem values are doubled**, and ore/gem mines regrow about twice as
-   fast. This is just for fun.
+   fast. This is just for fun. Two smaller tweaks keep the large late-game
+   base manageable: Advanced Power Plants produce +300 power instead of the
+   stock +200, and the Construction Yard's build radius grows from 16 to 24
+   cells.
 3. **Data Centers replace Tech Centers** as the advanced-tech building: they
    only require power, cost -100 power each, and can be built in multiples.
 4. At **5 functional Data Centers**, each faction can train its commando-tier
@@ -47,7 +55,9 @@ advantage that still has to be converted into normal conquest victory.
   `fetch-engine.sh` and pinned to `ENGINE_VERSION` in `mod.config`. Treated
   as read-only.
 - `packaging/` — installer build scripts (macOS DMG, Linux AppImage, Windows
-  installer) plus the production-roster image generator.
+  installer) plus the production-roster image generators: a hand-curated
+  roster (`build-roster.py`) and a live audit roster (`audit-roster.py`) that
+  reads the actual mod data so it can't drift from what's buildable.
 - `mod.config` — top-level project config (mod id, engine version,
   installer naming, DMG layout).
 
@@ -62,6 +72,7 @@ the way it is.
 | [`.cursor/conversion_checklist.md`](.cursor/conversion_checklist.md) | Per-actor / per-string / per-icon checklist of the OpenAI ↔ Anthropic reskin. |
 | [`.cursor/implementation.md`](.cursor/implementation.md) | The faction-rename rules (what gets renamed, what stays, why). |
 | [`.cursor/roster_image.md`](.cursor/roster_image.md) | How `packaging/build-roster.py` assembles the production-roster summary image. |
+| [`.cursor/pixel_font.md`](.cursor/pixel_font.md) | The stock 3x5 sidebar-icon pixel font, for keeping custom icon label bands consistent with the originals. |
 | [`.cursor/plans/agi-victory-overhaul_14738b81.plan.md`](.cursor/plans/agi-victory-overhaul_14738b81.plan.md) | Full design + implementation plan for the AGI singularity mechanic. Mirrors the structure of the rules / sequences / C# files. |
 | [`.cursor/plans/macos_distribution_cf0e939c.plan.md`](.cursor/plans/macos_distribution_cf0e939c.plan.md) | macOS DMG packaging plan. |
 | [`.cursor/plans/ra_conversion_mod_99ba5425.plan.md`](.cursor/plans/ra_conversion_mod_99ba5425.plan.md) | Original RA-to-Hard-Takeoff conversion plan. |
@@ -114,7 +125,11 @@ copy the shellmap crashes on launch with a `DllNotFoundException`.
 ```
 
 Outputs land under `build/{macos,linux,windows}/`. Display name, icon
-positions, and installer prefix come from `mod.config`.
+positions, and installer prefix come from `mod.config`. The macOS script
+signs and notarizes both the app bundle and the disk image when the
+`MACOS_DEVELOPER_*` environment variables are set; the header of
+`packaging/macos/buildpackage.sh` lists the exact variables, and without
+them you still get an unsigned DMG for local testing.
 
 ## Layout cheat sheet
 
@@ -124,11 +139,11 @@ mods/hardtakeoff/
 ├── rules/
 │   ├── world.yaml           # ^BasePlayer + Player extensions: ore values, AGI gates
 │   ├── structures.yaml      # Data Center renames, RSI Nexus, faction prereq plumbing
-│   ├── infantry.yaml        # AGI infantry actor
-│   ├── defaults.yaml        # ProductionCost/TimeMultiplier on ^Building/^Soldier/etc.
-│   └── misc.yaml            # 10x ore regrowth on TIBR/GMINE
+│   ├── infantry.yaml        # Karpathy/Distiller gating + AGI infantry actor
+│   ├── defaults.yaml        # ProductionCost/TimeMultiplier on ^Building/^Infantry/etc.
+│   └── misc.yaml            # ~2x ore/gem regrowth on MINE/GMINE
 ├── sequences/
-│   ├── structures.yaml      # rsi / rsi-openai / rsi-anthropic sprites and icons
+│   ├── structures.yaml      # RSI sprites + RSI/Data Center sidebar icons
 │   ├── infantry.yaml        # roster icon overrides + AGI body sprite
 │   └── misc.yaml            # support-power button overrides
 ├── fluent/
@@ -146,7 +161,7 @@ mods/hardtakeoff/
 └── chrome.yaml              # rebinds ^Glyphs / ^Sidebar / ^LoadScreen to our sheets
 
 OpenRA.Mods.Example/HardTakeoff/
-├── GrantPrerequisiteOnActorCount.cs       # 10-Data-Center gate trait
+├── GrantPrerequisiteOnActorCount.cs       # 5-/10-Data-Center gate trait
 ├── GrantPrerequisiteOnPositivePower.cs    # power-positive gate trait
 ├── PlaysGlobalSpeechOnAddedToWorld.cs     # AgiAvailable/AgiAchieved global EVA
 ├── PlaysGlobalSpeechOnProductionStarted.cs# AgiTraining global EVA
@@ -158,11 +173,13 @@ OpenRA.Mods.Example/HardTakeoff/
 ## Caveats
 
 - **Build-up animation for RSI Nexus** falls back to the stock Tech Center
-  `make` sequence — the custom 2x2 isometric construction animation is not
-  yet authored.
-- **AGI body sprite is single-facing.** It always faces the camera even
-  while moving. A proper 8-direction × walk-cycle PngSheet is the largest
-  remaining art lift.
+  `make` sequence, and its idle and damaged-idle states share a single
+  faction-tinted frame — a custom construction animation for the 3x3
+  building is not yet authored.
+- **AGI has no walk cycle.** The body sprite is a real 8-facing PngSheet, so
+  the figure rotates to its heading as it moves, but it stays in the
+  standing pose every tick. Animated walk, idle, and death cycles are the
+  next fidelity tier if they're ever worth the art lift.
 - **Engine version is pinned** in `mod.config`. Bumping it may require
   re-mirroring the long load-order lists in `mod.yaml`.
 
